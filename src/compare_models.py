@@ -1,11 +1,9 @@
-"""Compare regression models using a chronological train/test split."""
-import json
+"""Compare fast baseline regression models using chronological evaluation."""
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import RandomForestRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
@@ -32,18 +30,25 @@ def prepare(frame):
     frame["month"] = frame["date_time"].dt.month
     frame["is_weekend"] = (frame["day_of_week"] >= 5).astype(int)
     for col in ["temp", "rain_1h", "snow_1h", "clouds_all"]:
-        frame[col] = pd.to_numeric(frame.get(col), errors="coerce")
+        if col not in frame:
+            frame[col] = np.nan
+        frame[col] = pd.to_numeric(frame[col], errors="coerce")
     for col in CATEGORICAL:
-        frame[col] = frame.get(col, pd.Series("Unknown", index=frame.index)).fillna("Unknown").astype(str)
+        if col not in frame:
+            frame[col] = "Unknown"
+        frame[col] = frame[col].fillna("Unknown").astype(str)
     return frame
 
 
-def make_pipeline(model):
+def make_pipeline(estimator):
     prep = ColumnTransformer([
-        ("num", Pipeline([("imputer", SimpleImputer(strategy="median"))]), NUMERIC),
-        ("cat", Pipeline([("imputer", SimpleImputer(strategy="most_frequent")), ("onehot", OneHotEncoder(handle_unknown="ignore"))]), CATEGORICAL),
+        ("num", SimpleImputer(strategy="median"), NUMERIC),
+        ("cat", Pipeline([
+            ("imputer", SimpleImputer(strategy="most_frequent")),
+            ("onehot", OneHotEncoder(handle_unknown="ignore")),
+        ]), CATEGORICAL),
     ])
-    return Pipeline([("prep", prep), ("model", model)])
+    return Pipeline([("prep", prep), ("model", estimator)])
 
 
 def main():
@@ -60,11 +65,10 @@ def main():
     candidates = [
         ("Linear Regression", LinearRegression()),
         ("Decision Tree", DecisionTreeRegressor(max_depth=12, min_samples_leaf=5, random_state=42)),
-        ("Random Forest", RandomForestRegressor(n_estimators=60, max_depth=18, min_samples_leaf=2, random_state=42, n_jobs=-1)),
     ]
     results = []
     for name, estimator in candidates:
-        print(f"Training {name}...")
+        print(f"Evaluating {name}...")
         pipeline = make_pipeline(estimator)
         pipeline.fit(X_train, y_train)
         pred = pipeline.predict(X_test)
