@@ -47,7 +47,7 @@ st.markdown("""
 <div class="hero">
  <div class="eyebrow">UrbanPulse AI · Smart City Analytics</div>
  <div class="hero-title">See the city. Understand the flow.</div>
- <div class="hero-copy">Explore historical traffic, discover peak periods, compare weather patterns and estimate traffic volume with machine learning.</div>
+ <div class="hero-copy">Explore historical traffic, discover peak periods, compare weather patterns and estimate traffic volume with a fast Decision Tree model.</div>
 </div>
 """, unsafe_allow_html=True)
 st.info("Historical-data prototype: observations are from I-94 in Minnesota (2012–2018), not live traffic or current Ludhiana measurements.")
@@ -188,7 +188,7 @@ display_cols = [c for c in ["date_time","traffic_volume","weather_main","temp","
 st.dataframe(filtered.nlargest(15,"traffic_volume")[display_cols],use_container_width=True,hide_index=True)
 st.download_button("⬇️ Export filtered data (CSV)",data=filtered.to_csv(index=False).encode("utf-8"),file_name="urbanpulse_filtered_traffic.csv",mime="text/csv")
 
-section("07 / MACHINE LEARNING", "Prediction model performance")
+section("07 / MACHINE LEARNING", "Fast prediction model performance")
 if METRICS_PATH.exists():
     metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
     a,b,c = st.columns(3)
@@ -207,7 +207,7 @@ if COMPARISON_PATH.exists():
     cmpfig.update_layout(template="plotly_dark",showlegend=False,paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
     st.plotly_chart(cmpfig,use_container_width=True)
 else:
-    st.caption("Run python -m src.compare_models to compare Linear Regression, Decision Tree and Random Forest.")
+    st.caption("Run python -m src.compare_models to compare Linear Regression and Decision Tree (Random Forest removed).")
 if MODEL_PATH.exists():
     @st.cache_resource
     def load_model(path):
