@@ -52,6 +52,18 @@ st.markdown("""
 """, unsafe_allow_html=True)
 st.info("Historical-data prototype: observations are from I-94 in Minnesota (2012–2018), not live traffic or current Ludhiana measurements.")
 
+if selected_feature != "Main Dashboard":
+    feature_descriptions = {
+        "🚦 Smart Congestion Detection": "Planned module: classify historical traffic observations into low, moderate and high traffic levels.",
+        "🔮 Traffic Forecasting": "Planned module: estimate traffic volume for upcoming hours using historical patterns.",
+        "🚨 Smart Traffic Alerts": "Planned module: flag observations that cross a configurable traffic-volume threshold.",
+        "📊 Traffic Anomaly Detection": "Planned module: identify unusual traffic observations compared with typical patterns.",
+        "🎮 What-If Traffic Simulator": "Planned module: compare model estimates under different time and weather inputs.",
+        "🧠 Explainable AI": "Planned module: explain which input features influence a model prediction.",
+    }
+    st.subheader(selected_feature)
+    st.info(feature_descriptions[selected_feature] + " This sidebar entry is navigation for a planned feature; its full analysis is not implemented yet.")
+
 DATA_PATH = CLEAN_PATH if CLEAN_PATH.exists() else RAW_PATH
 if not DATA_PATH.exists():
     st.warning("Traffic dataset is missing. Run the download command below.")
@@ -82,6 +94,23 @@ day_order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",
 with st.sidebar:
     st.markdown("## 🎛️ Control room")
     st.caption("Refine the historical traffic view")
+    st.divider()
+    st.markdown("### 🧭 Feature navigation")
+    feature_pages = [
+        "Main Dashboard",
+        "🚦 Smart Congestion Detection",
+        "🔮 Traffic Forecasting",
+        "🚨 Smart Traffic Alerts",
+        "📊 Traffic Anomaly Detection",
+        "🎮 What-If Traffic Simulator",
+        "🧠 Explainable AI",
+    ]
+    selected_feature = st.radio(
+        "Explore UrbanPulse AI",
+        feature_pages,
+        index=0,
+        label_visibility="collapsed",
+    )
     date_range = st.date_input("Observation period", value=(df["date"].min(), df["date"].max()), min_value=df["date"].min(), max_value=df["date"].max())
     weather_options = sorted(df["weather_main"].dropna().astype(str).unique()) if "weather_main" in df else []
     chosen_weather = st.multiselect("Weather conditions", weather_options, default=weather_options)
