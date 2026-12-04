@@ -44,13 +44,36 @@ footer {visibility:hidden;}
 """, unsafe_allow_html=True)
 
 st.markdown("""
+<div class="admin-topline"><span>SMART CITY INTELLIGENCE / TRAFFIC MODULE</span><span class="admin-status">Analytics workspace</span></div>
 <div class="hero">
- <div class="eyebrow">UrbanPulse AI · Smart City Analytics</div>
+ <div class="eyebrow">UrbanPulse AI · AdminLTE-inspired Control Center</div>
  <div class="hero-title">See the city. Understand the flow.</div>
  <div class="hero-copy">Explore historical traffic, discover peak periods, compare weather patterns and estimate traffic volume with a fast Decision Tree model.</div>
 </div>
 """, unsafe_allow_html=True)
 st.info("Historical-data prototype: observations are from I-94 in Minnesota (2012–2018), not live traffic or current Ludhiana measurements.")
+
+st.markdown("""<style>
+# MainMenu {visibility:hidden;}
+[data-testid="stSidebar"] {min-width: 285px;}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:.65rem;}
+.admin-brand {display:flex;align-items:center;gap:12px;padding:14px 12px;margin:0 0 18px;border-bottom:1px solid rgba(148,163,184,.2);}
+.admin-brand-icon {width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#0ea5a4,#2563eb);font-size:23px;}
+.admin-brand-name {font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:800;color:#f8fafc;line-height:1.2;}
+.admin-brand-sub {font-size:.68rem;letter-spacing:1.4px;color:#94a3b8;text-transform:uppercase;margin-top:4px;}
+.admin-nav-title {font-size:.68rem;font-weight:800;letter-spacing:1.5px;color:#71869a;padding:10px 12px 4px;}
+.admin-nav a {display:block;text-decoration:none!important;color:#cbd5e1!important;padding:9px 12px;margin:3px 0;border-radius:8px;font-size:.88rem;border-left:3px solid transparent;}
+.admin-nav a:hover {background:rgba(45,212,191,.12);color:#5eead4!important;border-left-color:#2dd4bf;}
+.admin-topline {display:flex;justify-content:space-between;align-items:center;padding:8px 2px 16px;margin-bottom:12px;border-bottom:1px solid rgba(148,163,184,.16);color:#94a3b8;font-size:.78rem;}
+.admin-status {display:inline-flex;align-items:center;gap:7px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.28);color:#6ee7b7;padding:5px 10px;border-radius:20px;font-weight:700;}
+.admin-status:before {content:'';width:7px;height:7px;border-radius:50%;background:#34d399;}
+.kpi {box-shadow:0 10px 28px rgba(0,0,0,.16);transition:transform .18s ease,border-color .18s ease;}
+.kpi:hover {transform:translateY(-3px);border-color:rgba(45,212,191,.55);}
+.section-head h2 {font-size:1.35rem;margin:.25rem 0 0;}
+[data-testid="stDataFrame"],[data-testid="stPlotlyChart"] {border:1px solid rgba(112,171,195,.16);border-radius:14px;overflow:hidden;}
+.stTabs [data-baseweb="tab-list"] {gap:8px;}
+.stTabs [data-baseweb="tab"] {background:rgba(14,35,52,.8);border-radius:9px 9px 0 0;padding:9px 15px;}
+</style>""", unsafe_allow_html=True)
 
 DATA_PATH = CLEAN_PATH if CLEAN_PATH.exists() else RAW_PATH
 if not DATA_PATH.exists():
@@ -80,7 +103,24 @@ if df.empty:
 
 day_order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 with st.sidebar:
-    st.markdown("## 🎛️ Control room")
+    st.markdown("""
+    <div class="admin-brand">
+      <div class="admin-brand-icon">🏙️</div>
+      <div><div class="admin-brand-name">UrbanPulse AI</div><div class="admin-brand-sub">Smart City Control</div></div>
+    </div>
+    <div class="admin-nav-title">MAIN NAVIGATION</div>
+    <nav class="admin-nav">
+      <a href="#overview">▦ &nbsp; Dashboard Overview</a>
+      <a href="#patterns">◷ &nbsp; Traffic Analytics</a>
+      <a href="#heatmap">▥ &nbsp; Peak Hours Heatmap</a>
+      <a href="#comparisons">☁ &nbsp; Weather Impact</a>
+      <a href="#timeline">⌁ &nbsp; Traffic Timeline</a>
+      <a href="#explore">☷ &nbsp; Peak Observations</a>
+      <a href="#machine-learning">✧ &nbsp; ML Predictions</a>
+      <a href="#reports">⇩ &nbsp; Reports & Export</a>
+    </nav>
+    <div class="admin-nav-title">DATA FILTERS</div>
+    """, unsafe_allow_html=True)
     st.caption("Refine the historical traffic view")
     date_range = st.date_input("Observation period", value=(df["date"].min(), df["date"].max()), min_value=df["date"].min(), max_value=df["date"].max())
     weather_options = sorted(df["weather_main"].dropna().astype(str).unique()) if "weather_main" in df else []
@@ -105,7 +145,8 @@ if filtered.empty:
     st.stop()
 
 def section(number, name):
-    st.markdown(f'<div class="section-head"><span class="eyebrow">{number}</span><h2>{name}</h2></div>', unsafe_allow_html=True)
+    slug = {"01 / OVERVIEW":"overview","02 / PATTERNS":"patterns","03 / HEATMAP":"heatmap","04 / COMPARISONS":"comparisons","05 / TIMELINE":"timeline","06 / EXPLORE":"explore","07 / MACHINE LEARNING":"machine-learning","08 / REPORTS":"reports","09 / PROJECT SCOPE":"project-scope"}.get(number, "section")
+    st.markdown(f'<div id="{slug}" class="section-head"><span class="eyebrow">{number}</span><h2>{name}</h2></div>', unsafe_allow_html=True)
 
 section("01 / OVERVIEW", "Traffic at a glance")
 avg = filtered["traffic_volume"].mean()
