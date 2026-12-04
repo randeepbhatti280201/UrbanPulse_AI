@@ -1,9 +1,10 @@
-"""Interactive Streamlit dashboard for UrbanPulse AI."""
+"""Advanced Streamlit dashboard for UrbanPulse AI."""
 import json
 from pathlib import Path
 
 import joblib
 import pandas as pd
+import plotly.express as px
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,266 +12,246 @@ CLEAN_PATH = ROOT / "data" / "processed" / "traffic_cleaned.csv"
 RAW_PATH = ROOT / "data" / "raw" / "traffic_data.csv"
 MODEL_PATH = ROOT / "models" / "traffic_model.joblib"
 METRICS_PATH = ROOT / "models" / "traffic_model_metrics.json"
+COMPARISON_PATH = ROOT / "models" / "model_comparison.csv"
+REPORT_PATH = ROOT / "reports" / "traffic_report.pdf"
 
-st.set_page_config(
-    page_title="UrbanPulse AI | Smart City Intelligence",
-    page_icon="🏙️",
-    layout="wide",
-)
+st.set_page_config(page_title="UrbanPulse AI | Smart City Intelligence", page_icon="🏙️", layout="wide")
 
-st.title("🏙️ UrbanPulse AI")
-st.subheader("Smart City Intelligence Dashboard")
-st.write(
-    "Explore historical traffic patterns, identify high-volume periods, "
-    "and estimate traffic volume with a machine-learning model."
-)
-st.info(
-    "Data note: this project currently uses historical public traffic data. "
-    "It is a learning prototype, not a live traffic-monitoring service or "
-    "a measurement of current traffic in Ludhiana."
-)
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root { --ink:#e8f1f8; --muted:#9bb0c3; --teal:#36d6c3; --blue:#62a8ff; }
+.stApp { background:radial-gradient(ellipse at 12% 0%,rgba(28,104,128,.25),transparent 35%),radial-gradient(ellipse at 90% 10%,rgba(46,87,155,.22),transparent 30%),#071522; color:var(--ink);font-family:'DM Sans',sans-serif; }
+[data-testid="stHeader"] {background:rgba(7,21,34,.75);}
+[data-testid="stSidebar"] {background:linear-gradient(180deg,#0d2435,#0a1a29);border-right:1px solid rgba(125,177,205,.15);}
+[data-testid="stSidebar"] * {color:#dceaf4;}
+.block-container {padding-top:2rem;padding-bottom:3rem;max-width:1500px;}
+h1,h2,h3 {font-family:'Space Grotesk',sans-serif;color:#f2f8fc;}
+p,label,.stCaption {color:#b5c7d6;}
+.hero {padding:1.7rem 1.9rem;border:1px solid rgba(91,190,204,.25);border-radius:22px;margin-bottom:1.2rem;background:linear-gradient(115deg,rgba(17,63,78,.92),rgba(17,40,66,.9));}
+.eyebrow {color:#5ce0cf;text-transform:uppercase;font-size:.72rem;font-weight:800;letter-spacing:2px;}
+.hero-title {font-family:'Space Grotesk',sans-serif;color:#f5fbff;font-size:2.25rem;font-weight:700;margin:.3rem 0;}
+.hero-copy {color:#b9d0df;font-size:1rem;max-width:850px;}
+.kpi {background:linear-gradient(145deg,rgba(19,47,66,.98),rgba(12,32,49,.98));border:1px solid rgba(112,171,195,.2);border-radius:17px;padding:1rem 1.15rem;min-height:115px;}
+.kpi-label {color:#9fb9ca;font-size:.8rem;font-weight:600;}
+.kpi-value {color:#f2fbff;font-family:'Space Grotesk',sans-serif;font-size:1.7rem;font-weight:700;margin-top:.45rem;}
+.section-head {margin:1.8rem 0 .8rem;padding-bottom:.5rem;border-bottom:1px solid rgba(123,177,199,.18);}
+.panel {background:rgba(14,35,52,.72);border:1px solid rgba(112,171,195,.18);border-radius:17px;padding:1rem 1.1rem;}
+div[data-testid="stMetric"] {background:rgba(14,35,52,.75);border:1px solid rgba(112,171,195,.18);padding:14px 16px;border-radius:15px;}
+.stButton>button,.stDownloadButton>button,.stFormSubmitButton>button {background:linear-gradient(100deg,#19a99d,#277dc5);color:white;border:0;border-radius:10px;font-weight:700;}
+footer {visibility:hidden;}
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div class="hero">
+ <div class="eyebrow">UrbanPulse AI · Smart City Analytics</div>
+ <div class="hero-title">See the city. Understand the flow.</div>
+ <div class="hero-copy">Explore historical traffic, discover peak periods, compare weather patterns and estimate traffic volume with a fast Decision Tree model.</div>
+</div>
+""", unsafe_allow_html=True)
+st.info("Historical-data prototype: observations are from I-94 in Minnesota (2012–2018), not live traffic or current Ludhiana measurements.")
 
 DATA_PATH = CLEAN_PATH if CLEAN_PATH.exists() else RAW_PATH
 if not DATA_PATH.exists():
-    st.warning("Traffic dataset has not been downloaded yet.")
-    st.code("python -m src.download_traffic", language="bash")
+    st.warning("Traffic dataset is missing. Run the download command below.")
+    st.code("python -m src.download_traffic", language="cmd")
     st.stop()
-
 
 @st.cache_data
-def load_data(path: str, modified: float) -> pd.DataFrame:
+def load_data(path, modified):
     data = pd.read_csv(path)
-    if "date_time" in data.columns:
-        data["date_time"] = pd.to_datetime(data["date_time"], errors="coerce")
-        data = data.dropna(subset=["date_time"])
-        data["hour"] = data["date_time"].dt.hour
-        data["day_name"] = data["date_time"].dt.day_name()
-        data["date"] = data["date_time"].dt.date
-    if "traffic_volume" in data.columns:
-        data["traffic_volume"] = pd.to_numeric(
-            data["traffic_volume"], errors="coerce"
-        )
-        data = data.dropna(subset=["traffic_volume"])
+    data["date_time"] = pd.to_datetime(data["date_time"], errors="coerce")
+    data["traffic_volume"] = pd.to_numeric(data["traffic_volume"], errors="coerce")
+    data = data.dropna(subset=["date_time", "traffic_volume"]).copy()
+    data["hour"] = data["date_time"].dt.hour
+    data["date"] = data["date_time"].dt.date
+    data["day_name"] = data["date_time"].dt.day_name()
+    data["day_of_week"] = data["date_time"].dt.dayofweek
+    data["month_name"] = data["date_time"].dt.month_name()
+    data["is_weekend"] = data["day_of_week"] >= 5
+    data["temp_c"] = pd.to_numeric(data.get("temp"), errors="coerce") - 273.15
     return data
 
-
 df = load_data(str(DATA_PATH), DATA_PATH.stat().st_mtime)
-if df.empty or "traffic_volume" not in df.columns:
-    st.error("The file does not contain usable traffic_volume records.")
+if df.empty:
+    st.error("No usable records found in the traffic dataset.")
     st.stop()
 
-st.caption(
-    f"Source: UCI Metro Interstate Traffic Volume | "
-    f"File: {DATA_PATH.relative_to(ROOT)} | Historical observations"
-)
-
+day_order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 with st.sidebar:
-    st.header("Dashboard filters")
-    filtered = df.copy()
-
-    if "date" in filtered.columns:
-        min_date = filtered["date"].min()
-        max_date = filtered["date"].max()
-        selected_dates = st.date_input(
-            "Choose date range",
-            value=(min_date, max_date),
-            min_value=min_date,
-            max_value=max_date,
-        )
-        if isinstance(selected_dates, tuple) and len(selected_dates) == 2:
-            start_date, end_date = selected_dates
-            filtered = filtered[
-                filtered["date"].between(start_date, end_date)
-            ]
-
-    if "weather_main" in filtered.columns:
-        weather_values = sorted(
-            filtered["weather_main"].dropna().astype(str).unique().tolist()
-        )
-        selected_weather = st.multiselect(
-            "Weather condition",
-            options=weather_values,
-            default=weather_values,
-        )
-        if selected_weather:
-            filtered = filtered[
-                filtered["weather_main"].astype(str).isin(selected_weather)
-            ]
+    st.markdown("## 🎛️ Control room")
+    st.caption("Refine the historical traffic view")
+    date_range = st.date_input("Observation period", value=(df["date"].min(), df["date"].max()), min_value=df["date"].min(), max_value=df["date"].max())
+    weather_options = sorted(df["weather_main"].dropna().astype(str).unique()) if "weather_main" in df else []
+    chosen_weather = st.multiselect("Weather conditions", weather_options, default=weather_options)
+    day_options = day_order
+    chosen_days = st.multiselect("Days of week", day_options, default=day_options)
+    if isinstance(date_range, (tuple, list)) and len(date_range) == 2:
+        filtered = df[df["date"].between(date_range[0], date_range[1])].copy()
+    else:
+        filtered = df.copy()
+    if chosen_weather and "weather_main" in filtered:
+        filtered = filtered[filtered["weather_main"].astype(str).isin(chosen_weather)]
+    if chosen_days:
+        filtered = filtered[filtered["day_name"].isin(chosen_days)]
+    st.divider()
+    st.caption("DATA SOURCE")
+    st.markdown("**UCI Metro Interstate Traffic Volume**")
+    st.caption("Historical observations · 2012–2018")
 
 if filtered.empty:
-    st.warning("No records match these filters. Change the filters in the sidebar.")
+    st.warning("No records match these filters. Change the date, weather or day selections.")
     st.stop()
 
-st.markdown("### City traffic overview")
-record_count = len(filtered)
-average_traffic = filtered["traffic_volume"].mean()
-peak_traffic = filtered["traffic_volume"].max()
-high_threshold = df["traffic_volume"].quantile(0.90)
-high_traffic_count = int((filtered["traffic_volume"] >= high_threshold).sum())
+def section(number, name):
+    st.markdown(f'<div class="section-head"><span class="eyebrow">{number}</span><h2>{name}</h2></div>', unsafe_allow_html=True)
 
-m1, m2, m3, m4 = st.columns(4)
-m1.metric("Filtered records", f"{record_count:,}")
-m2.metric("Average traffic volume", f"{average_traffic:,.0f}")
-m3.metric("Peak traffic volume", f"{peak_traffic:,.0f}")
-m4.metric("High-traffic records", f"{high_traffic_count:,}")
-
-st.caption(
-    f"High traffic is defined here as at or above the dataset's historical "
-    f"90th-percentile threshold ({high_threshold:,.0f}). It is an analytical "
-    "flag, not a live congestion alert."
-)
-
-left, right = st.columns(2)
-with left:
-    st.markdown("### Traffic by hour")
-    if "hour" in filtered.columns:
-        hourly = filtered.groupby("hour")["traffic_volume"].mean()
-        st.line_chart(hourly)
-    else:
-        st.info("No date_time column is available for hourly analysis.")
-
-with right:
-    st.markdown("### Traffic distribution")
-    bins = pd.cut(filtered["traffic_volume"], bins=10)
-    distribution = bins.value_counts().sort_index()
-    distribution.index = distribution.index.astype(str)
-    st.bar_chart(distribution)
-
-if "date" in filtered.columns:
-    st.markdown("### Daily traffic trend")
-    daily = filtered.groupby("date")["traffic_volume"].mean()
-    st.line_chart(daily)
-
-if "weather_main" in filtered.columns:
-    st.markdown("### Average traffic by weather")
-    weather_chart = (
-        filtered.groupby("weather_main")["traffic_volume"]
-        .mean()
-        .sort_values(ascending=False)
-    )
-    st.bar_chart(weather_chart)
-
-st.markdown("### Highest traffic observations")
-display_columns = [
-    column for column in
-    ["date_time", "traffic_volume", "weather_main", "temp", "rain_1h", "clouds_all"]
-    if column in filtered.columns
+section("01 / OVERVIEW", "Traffic at a glance")
+avg = filtered["traffic_volume"].mean()
+peak = filtered["traffic_volume"].max()
+threshold = df["traffic_volume"].quantile(.90)
+peak_row = filtered.loc[filtered["traffic_volume"].idxmax()]
+busy_hour = int(filtered.groupby("hour")["traffic_volume"].mean().idxmax())
+busy_day = filtered.groupby("day_name")["traffic_volume"].mean().idxmax()
+cards = [
+    ("🗂️", "Records in view", f"{len(filtered):,}"),
+    ("↗️", "Average vehicles / hour", f"{avg:,.0f}"),
+    ("🚦", "Peak hourly volume", f"{peak:,.0f}"),
+    ("⏱️", "Busiest average hour", f"{busy_hour:02d}:00"),
+    ("📅", "Busiest average day", str(busy_day)),
 ]
-top_rows = filtered.nlargest(10, "traffic_volume")[display_columns]
-st.dataframe(top_rows, use_container_width=True)
+cols = st.columns(5)
+for col, (emoji, label, value) in zip(cols, cards):
+    with col:
+        st.markdown(f'<div class="kpi"><div class="kpi-label">{emoji} {label}</div><div class="kpi-value">{value}</div></div>', unsafe_allow_html=True)
+st.caption(f"High-volume observations (90th percentile or above): {(filtered['traffic_volume'] >= threshold).sum():,}. This is an analytical indicator, not a live congestion alert.")
 
-st.download_button(
-    "⬇️ Download filtered data as CSV",
-    data=filtered.to_csv(index=False).encode("utf-8"),
-    file_name="urbanpulse_filtered_traffic.csv",
-    mime="text/csv",
-)
+section("02 / PATTERNS", "Discover traffic patterns")
+c1, c2 = st.columns(2)
+with c1:
+    st.markdown("#### 🕒 Hourly traffic rhythm")
+    hourly = filtered.groupby("hour", as_index=False)["traffic_volume"].mean()
+    fig = px.line(hourly, x="hour", y="traffic_volume", markers=True, labels={"hour":"Hour of day","traffic_volume":"Average vehicles"})
+    fig.update_traces(line_color="#36d6c3")
+    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+    st.plotly_chart(fig, use_container_width=True)
+with c2:
+    st.markdown("#### 📊 Traffic volume distribution")
+    hist = px.histogram(filtered, x="traffic_volume", nbins=20, labels={"traffic_volume":"Vehicles per hour"}, color_discrete_sequence=["#62a8ff"])
+    hist.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+    st.plotly_chart(hist, use_container_width=True)
 
-st.markdown("### Machine-learning model")
-if MODEL_PATH.exists() and METRICS_PATH.exists():
-    with METRICS_PATH.open("r", encoding="utf-8") as file:
-        model_metrics = json.load(file)
-    st.success("A trained traffic prediction model is available.")
-    a, b, c = st.columns(3)
-    a.metric("Mean absolute error (MAE)", f"{model_metrics['mae']:,.1f}")
-    b.metric("Root mean squared error (RMSE)", f"{model_metrics['rmse']:,.1f}")
-    b.caption("Lower error values are generally better.")
-    c.metric("R² score", f"{model_metrics['r2']:.3f}")
-    st.caption(
-        f"Model: {model_metrics['model']} | "
-        f"Training records: {model_metrics['train_rows']:,} | "
-        f"Test records: {model_metrics['test_rows']:,}"
-    )
+section("03 / HEATMAP", "Find busy days and hours")
+heat = filtered.pivot_table(index="day_name", columns="hour", values="traffic_volume", aggfunc="mean").reindex(day_order)
+heat_fig = px.imshow(heat, aspect="auto", color_continuous_scale="Teal", labels={"x":"Hour of day","y":"Day of week","color":"Avg. vehicles"})
+heat_fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+st.plotly_chart(heat_fig, use_container_width=True)
+st.caption("Each cell shows the average hourly traffic for that weekday. Darker/lighter intensity follows the displayed colour scale.")
 
+section("04 / COMPARISONS", "Weekday, weekend and weather impact")
+c1, c2 = st.columns(2)
+with c1:
+    st.markdown("#### Weekday vs weekend")
+    weekend = filtered.assign(day_type=filtered["is_weekend"].map({True:"Weekend",False:"Weekday"})).groupby("day_type",as_index=False)["traffic_volume"].mean()
+    wfig = px.bar(weekend,x="day_type",y="traffic_volume",color="day_type",labels={"day_type":"Day type","traffic_volume":"Average vehicles"},color_discrete_sequence=["#36d6c3","#62a8ff"])
+    wfig.update_layout(template="plotly_dark",showlegend=False,paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
+    st.plotly_chart(wfig,use_container_width=True)
+with c2:
+    st.markdown("#### Average traffic by weather")
+    if "weather_main" in filtered:
+        weather = filtered.groupby("weather_main",as_index=False)["traffic_volume"].mean().sort_values("traffic_volume",ascending=False)
+        wf = px.bar(weather,x="weather_main",y="traffic_volume",labels={"weather_main":"Weather","traffic_volume":"Average vehicles"},color_discrete_sequence=["#62a8ff"])
+        wf.update_layout(template="plotly_dark",paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
+        st.plotly_chart(wf,use_container_width=True)
+    else:
+        st.info("Weather column is not available.")
+
+if "rain_1h" in filtered:
+    st.markdown("#### 🌧️ Rainfall and traffic")
+    rain = filtered.copy()
+    rain["rain_group"] = pd.cut(pd.to_numeric(rain["rain_1h"],errors="coerce").fillna(0), bins=[-0.001,0,1,5,1000], labels=["No rain","0–1 mm","1–5 mm","Above 5 mm"])
+    rain_summary = rain.groupby("rain_group",observed=False)["traffic_volume"].mean().reset_index()
+    rf = px.bar(rain_summary,x="rain_group",y="traffic_volume",labels={"rain_group":"Hourly rainfall","traffic_volume":"Average vehicles"},color_discrete_sequence=["#36d6c3"])
+    rf.update_layout(template="plotly_dark",paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
+    st.plotly_chart(rf,use_container_width=True)
+
+section("05 / TIMELINE", "Daily traffic trend")
+daily = filtered.groupby("date",as_index=False)["traffic_volume"].mean()
+df_daily = px.line(daily,x="date",y="traffic_volume",labels={"date":"Date","traffic_volume":"Average vehicles"})
+df_daily.update_traces(line_color="#36d6c3")
+df_daily.update_layout(template="plotly_dark",paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
+st.plotly_chart(df_daily,use_container_width=True)
+
+section("06 / EXPLORE", "Peak traffic observations")
+display_cols = [c for c in ["date_time","traffic_volume","weather_main","temp","rain_1h","snow_1h","clouds_all"] if c in filtered]
+st.dataframe(filtered.nlargest(15,"traffic_volume")[display_cols],use_container_width=True,hide_index=True)
+st.download_button("⬇️ Export filtered data (CSV)",data=filtered.to_csv(index=False).encode("utf-8"),file_name="urbanpulse_filtered_traffic.csv",mime="text/csv")
+
+section("07 / MACHINE LEARNING", "Fast prediction model performance")
+if METRICS_PATH.exists():
+    metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+    a,b,c = st.columns(3)
+    a.metric("MAE · lower is better",f"{metrics['mae']:,.1f}")
+    b.metric("RMSE · lower is better",f"{metrics['rmse']:,.1f}")
+    c.metric("R² score",f"{metrics['r2']:.3f}")
+    st.caption(f"{metrics.get('model','Model')} · {metrics.get('train_rows',0):,} training rows · {metrics.get('test_rows',0):,} test rows")
+else:
+    st.info("Train the traffic model to display prediction metrics.")
+    st.code("python -m src.train_traffic_model",language="cmd")
+if COMPARISON_PATH.exists():
+    st.markdown("#### Model comparison")
+    comparison = pd.read_csv(COMPARISON_PATH)
+    st.dataframe(comparison,use_container_width=True,hide_index=True)
+    cmpfig = px.bar(comparison,x="model",y="rmse",color="model",labels={"model":"Algorithm","rmse":"RMSE (lower is better)"})
+    cmpfig.update_layout(template="plotly_dark",showlegend=False,paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
+    st.plotly_chart(cmpfig,use_container_width=True)
+else:
+    st.caption("Run python -m src.compare_models to compare Linear Regression and Decision Tree (Random Forest removed).")
+if MODEL_PATH.exists():
     @st.cache_resource
-    def load_model(path: str):
+    def load_model(path):
         return joblib.load(path)
-
     model = load_model(str(MODEL_PATH))
     st.markdown("#### Try a traffic-volume estimate")
-    st.caption(
-        "Change the inputs to estimate traffic volume. This is a model estimate, "
-        "not a live traffic count."
-    )
-
     sample = filtered.iloc[0]
-    sample_time = sample.get("date_time", pd.Timestamp.now())
-    if pd.isna(sample_time):
-        sample_time = pd.Timestamp.now()
-
-    with st.form("traffic_prediction_form"):
-        p1, p2, p3, p4 = st.columns(4)
+    sample_time = sample["date_time"]
+    with st.form("prediction_form"):
+        p1,p2,p3 = st.columns(3)
         with p1:
-            hour = st.slider("Hour of day", 0, 23, int(sample_time.hour))
-            day_of_week = st.selectbox(
-                "Day of week",
-                options=list(range(7)),
-                index=int(sample_time.dayofweek),
-                format_func=lambda value: [
-                    "Monday", "Tuesday", "Wednesday", "Thursday",
-                    "Friday", "Saturday", "Sunday"
-                ][value],
-            )
+            hour = st.slider("Hour",0,23,int(sample_time.hour))
+            day = st.selectbox("Day",list(range(7)),index=int(sample_time.dayofweek),format_func=lambda x:day_order[x])
+            month = st.slider("Month",1,12,int(sample_time.month))
         with p2:
-            month = st.slider("Month", 1, 12, int(sample_time.month))
-            is_weekend = st.selectbox(
-                "Weekend?", options=[0, 1],
-                format_func=lambda value: "Yes" if value else "No",
-            )
+            temp = st.number_input("Temperature (Kelvin)",value=float(sample.get("temp",288.0)))
+            rain_value = st.number_input("Rain (mm)",min_value=0.0,value=float(sample.get("rain_1h",0.0)))
+            snow = st.number_input("Snow (mm)",min_value=0.0,value=float(sample.get("snow_1h",0.0)))
         with p3:
-            temp = st.number_input(
-                "Temperature (Kelvin)", value=float(sample.get("temp", 288.0))
-            )
-            rain = st.number_input(
-                "Rain (mm)", min_value=0.0,
-                value=float(sample.get("rain_1h", 0.0))
-            )
-        with p4:
-            snow = st.number_input(
-                "Snow (mm)", min_value=0.0,
-                value=float(sample.get("snow_1h", 0.0))
-            )
-            clouds = st.slider(
-                "Cloud cover (%)", 0, 100,
-                int(max(0, min(100, sample.get("clouds_all", 0))))
-            )
-
-        weather_options = sorted(
-            df.get("weather_main", pd.Series(["Clear"])).dropna().astype(str).unique()
-        )
-        holiday_options = sorted(
-            df.get("holiday", pd.Series(["Unknown"])).fillna("Unknown").astype(str).unique()
-        )
-        q1, q2 = st.columns(2)
-        with q1:
-            weather = st.selectbox("Weather", weather_options)
-        with q2:
-            holiday = st.selectbox("Holiday", holiday_options)
-        submitted = st.form_submit_button("Predict traffic volume")
-
+            clouds = st.slider("Cloud cover (%)",0,100,int(max(0,min(100,sample.get("clouds_all",0)))))
+            weather_choice = st.selectbox("Weather",weather_options or ["Clear"])
+            holidays = sorted(df.get("holiday",pd.Series(["Unknown"])).fillna("Unknown").astype(str).unique())
+            holiday = st.selectbox("Holiday",holidays)
+        weekend_flag = int(day >= 5)
+        submitted = st.form_submit_button("✨ Predict traffic volume",use_container_width=True)
     if submitted:
-        input_row = pd.DataFrame([{
-            "hour": hour,
-            "day_of_week": day_of_week,
-            "month": month,
-            "is_weekend": is_weekend,
-            "temp": temp,
-            "rain_1h": rain,
-            "snow_1h": snow,
-            "clouds_all": clouds,
-            "weather_main": weather,
-            "holiday": holiday,
-        }])
-        estimate = max(0.0, float(model.predict(input_row)[0]))
-        st.metric("Estimated traffic volume", f"{estimate:,.0f}")
-else:
-    st.warning("The prediction model has not been trained on this computer yet.")
-    st.code("python -m src.train_traffic_model", language="bash")
+        row = pd.DataFrame([{"hour":hour,"day_of_week":day,"month":month,"is_weekend":weekend_flag,"temp":temp,"rain_1h":rain_value,"snow_1h":snow,"clouds_all":clouds,"weather_main":weather_choice,"holiday":holiday}])
+        estimate = max(0.0,float(model.predict(row)[0]))
+        st.metric("Estimated vehicles in one hour",f"{estimate:,.0f}")
+        st.caption("This is a model estimate based on historical data, not a live traffic count.")
 
-st.markdown("### Project scope")
-st.write(
-    "- Traffic analysis and prediction are available when the dataset and model are ready.\n"
-    "- Air-quality, waste, water, and energy modules are planned extensions.\n"
-    "- Historical datasets from different locations must be analyzed separately."
-)
-st.caption("UrbanPulse AI | Educational smart-city analytics prototype")
+section("08 / REPORTS", "Export your analysis")
+if REPORT_PATH.exists():
+    st.download_button("📄 Download generated PDF report",data=REPORT_PATH.read_bytes(),file_name="UrbanPulse_Traffic_Report.pdf",mime="application/pdf")
+else:
+    st.info("Generate a PDF report from the VS Code terminal using the command below.")
+    st.code("python -m src.generate_report",language="cmd")
+
+section("09 / PROJECT SCOPE", "About UrbanPulse AI")
+st.markdown("""
+<div class="panel">
+<b>Current working module:</b> historical traffic analysis and prediction.<br><br>
+<b>Future modules:</b> air quality, waste, water and energy require separate reliable datasets and should be analyzed independently when locations and dates differ.<br><br>
+This is an educational analytics prototype, not a live city-monitoring service.
+</div>
+""",unsafe_allow_html=True)
+st.markdown("<br><div style='text-align:center;color:#7893a8;font-size:.8rem'>URBANPULSE AI · SMART CITY ANALYTICS PROTOTYPE</div>",unsafe_allow_html=True)
