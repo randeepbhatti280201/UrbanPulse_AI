@@ -97,6 +97,21 @@ Open the local URL shown by Streamlit, usually `http://localhost:8501`.
 - RMSE: penalizes larger errors more strongly; lower is better.
 - R²: proportion of target variation explained by the model; closer to 1 is generally better.
 
+## AdminLTE 4 UI template
+
+A responsive AdminLTE 4 dashboard template has been added at `templates/adminlte_dashboard.html`.
+
+- Includes a modern header, collapsible sidebar and responsive dashboard cards.
+- Sidebar sections: Overview, Traffic Analytics, Peak Observations, Weather Impact, ML Prediction, Reports & Export, and future Air/Water/Waste modules.
+- Uses the official AdminLTE 4, Bootstrap 5, Bootstrap Icons, OverlayScrollbars and Chart.js CDN assets.
+- The HTML template is a **separate UI starter**; its chart values and KPI figures are illustrative placeholders. The existing Streamlit dashboard remains the data-connected application. Do not treat the template's demo figures as actual dataset results.
+
+### Preview the AdminLTE template
+
+From the project root, open `templates/adminlte_dashboard.html` in your web browser (internet access is needed to load the CDN assets). You can also right-click the file in VS Code and choose **Open with Live Server** if that extension is installed.
+
+Official template documentation: https://www.adminlte.io/themes/v4/docs/getting-started.html
+
 ## Future development
 
 Add air quality, waste, water and energy only after obtaining appropriate public datasets. Clearly document each dataset's location, dates, units and limitations. Add live data only when a reliable API is available.
