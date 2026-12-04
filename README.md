@@ -14,8 +14,8 @@ A beginner-friendly AI/ML project that explores urban challenges using public da
 - Weather and rainfall impact exploration.
 - Daily traffic trend and peak-observation table.
 - Export filtered records as CSV.
-- Random Forest traffic prediction and evaluation.
-- Compare Linear Regression, Decision Tree and Random Forest models.
+- Fast Decision Tree traffic prediction and evaluation (Decision Tree removed to avoid long training times).
+- Compare Linear Regression and Decision Tree models.
 - Generate and download a PDF traffic analysis report.
 
 ## Important data note
@@ -61,7 +61,7 @@ python -m src.inspect_data
 python -m src.clean_traffic
 ```
 
-### 3. Train the primary Random Forest model
+### 3. Train the fast Decision Tree model
 
 ```cmd
 python -m src.train_traffic_model
