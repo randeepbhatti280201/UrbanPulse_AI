@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UrbanPulse AI | AdminLTE 4 Dashboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte.min.css">
+  <style>
+    :root{--up-teal:#16b8a6;--up-navy:#10283d}
+    body{background:#f3f6fa}
+    .app-sidebar{background:linear-gradient(180deg,#10283d,#0b1c2c)!important}
+    .sidebar-brand{border-bottom:1px solid #ffffff20}
+    .brand-link{color:#fff!important;font-weight:800;letter-spacing:.4px}
+    .brand-link .brand-text{color:#fff}
+    .sidebar-menu .nav-link.active{background:linear-gradient(90deg,#12a999,#247fc0)!important;color:#fff!important;border-radius:8px}
+    .sidebar-menu .nav-link{color:#c7d7e4}
+    .sidebar-menu .nav-link:hover{background:#ffffff12;color:#fff}
+    .app-main{background:#f3f6fa}
+    .content-title{font-weight:800;color:#17344b}
+    .hero-panel{background:linear-gradient(115deg,#102c42,#176b78);color:#fff;border-radius:18px;padding:26px;box-shadow:0 10px 30px #10283d18}
+    .hero-panel p{color:#d2e8ef;margin:0}
+    .hero-kicker{font-size:.72rem;letter-spacing:2px;font-weight:800;color:#71e4d6}
+    .small-box{border-radius:14px;box-shadow:0 5px 18px #10283d0d}
+    .small-box .inner h3{font-weight:800}
+    .card{border:0;border-radius:14px;box-shadow:0 5px 22px #10283d0b}
+    .card-title{font-weight:750;color:#18364d}
+    .muted-note{font-size:.82rem;color:#73899a}
+    .app-footer{background:#fff;color:#718496}
+  </style>
+</head>
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<div class="app-wrapper">
+  <nav class="app-header navbar navbar-expand bg-white shadow-sm">
+    <div class="container-fluid">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" data-lte-toggle="sidebar" href="#" role="button"><i class="bi bi-list fs-5"></i></a></li>
+        <li class="nav-item d-none d-md-block"><span class="nav-link fw-semibold text-secondary">Smart City Intelligence Platform</span></li>
+      </ul>
+      <ul class="navbar-nav ms-auto"><li class="nav-item"><span class="nav-link text-secondary"><i class="bi bi-circle-fill text-success me-1"></i> Demo interface</span></li></ul>
+    </div>
+  </nav>
+
+  <aside class="app-sidebar shadow" data-bs-theme="dark">
+    <div class="sidebar-brand"><a href="#overview" class="brand-link"><i class="bi bi-buildings me-2 text-info"></i><span class="brand-text">UrbanPulse AI</span></a></div>
+    <div class="sidebar-wrapper">
+      <nav class="mt-3" aria-label="Main navigation">
+        <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu">
+          <li class="nav-header text-uppercase small text-white-50">Workspace</li>
+          <li class="nav-item"><a href="#overview" class="nav-link active"><i class="nav-icon bi bi-speedometer2"></i><p>Overview</p></a></li>
+          <li class="nav-header text-uppercase small text-white-50">City intelligence</li>
+          <li class="nav-item"><a href="#traffic" class="nav-link"><i class="nav-icon bi bi-car-front"></i><p>Traffic Analytics</p></a></li>
+          <li class="nav-item"><a href="#peak" class="nav-link"><i class="nav-icon bi bi-activity"></i><p>Peak Observations</p></a></li>
+          <li class="nav-item"><a href="#weather" class="nav-link"><i class="nav-icon bi bi-cloud-sun"></i><p>Weather Impact</p></a></li>
+          <li class="nav-header text-uppercase small text-white-50">Intelligence tools</li>
+          <li class="nav-item"><a href="#prediction" class="nav-link"><i class="nav-icon bi bi-cpu"></i><p>ML Prediction</p></a></li>
+          <li class="nav-item"><a href="#reports" class="nav-link"><i class="nav-icon bi bi-file-earmark-bar-graph"></i><p>Reports & Export</p></a></li>
+          <li class="nav-header text-uppercase small text-white-50">Future modules</li>
+          <li class="nav-item"><a href="#future" class="nav-link"><i class="nav-icon bi bi-tree"></i><p>Air, Water & Waste</p></a></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <div class="app-content-header"><div class="container-fluid"><div class="row"><div class="col-sm-7"><h3 class="content-title mb-0">City Overview</h3><div class="muted-note">Your smart-city analytics command centre</div></div><div class="col-sm-5"><ol class="breadcrumb float-sm-end"><li class="breadcrumb-item"><a href="#overview">Home</a></li><li class="breadcrumb-item active">Overview</li></ol></div></div></div></div>
+    <div class="app-content"><div class="container-fluid">
+      <section id="overview" class="hero-panel mb-4"><div class="hero-kicker">URBANPULSE AI · INTELLIGENCE DASHBOARD</div><h1 class="mt-2 mb-2 fw-bold">See the city. Understand the flow.</h1><p>Explore mobility patterns, identify peak periods and turn historical urban data into clear insights.</p></section>
+      <div class="alert alert-info border-0"><i class="bi bi-info-circle me-2"></i><strong>Dataset note:</strong> This template uses illustrative demo values. The current project dataset is historical I-94 traffic from Minnesota (2012–2018), not live traffic or Ludhiana measurements.</div>
+      <div class="row">
+        <div class="col-lg-3 col-6"><div class="small-box text-bg-primary"><div class="inner"><h3>48.2K</h3><p>Historical records · demo</p></div><i class="small-box-icon bi bi-database"></i></div></div>
+        <div class="col-lg-3 col-6"><div class="small-box text-bg-success"><div class="inner"><h3>3.2K</h3><p>Average vehicles / hour · demo</p></div><i class="small-box-icon bi bi-car-front"></i></div></div>
+        <div class="col-lg-3 col-6"><div class="small-box text-bg-warning"><div class="inner"><h3>17:00</h3><p>Illustrative peak hour</p></div><i class="small-box-icon bi bi-clock-history"></i></div></div>
+        <div class="col-lg-3 col-6"><div class="small-box text-bg-danger"><div class="inner"><h3>ML</h3><p>Prediction workspace</p></div><i class="small-box-icon bi bi-cpu"></i></div></div>
+      </div>
+      <div class="row">
+        <div class="col-lg-8" id="traffic"><div class="card"><div class="card-header"><h3 class="card-title"><i class="bi bi-graph-up-arrow me-2 text-success"></i>Traffic flow overview</h3></div><div class="card-body"><canvas id="trafficChart" height="110"></canvas><div class="muted-note mt-2">Illustrative chart values — connect to the cleaned CSV before using for analysis.</div></div></div></div>
+        <div class="col-lg-4" id="weather"><div class="card"><div class="card-header"><h3 class="card-title"><i class="bi bi-cloud-sun me-2 text-info"></i>Weather impact</h3></div><div class="card-body"><canvas id="weatherChart" height="220"></canvas><div class="muted-note mt-2">Demo only. Replace with grouped dataset results.</div></div></div></div>
+      </div>
+      <div class="row">
+        <div class="col-lg-6" id="peak"><div class="card"><div class="card-header"><h3 class="card-title">Peak traffic observations</h3></div><div class="card-body table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Period</th><th>Traffic level</th><th>Status</th></tr></thead><tbody><tr><td>Morning commute</td><td>High</td><td><span class="badge text-bg-warning">Peak window</span></td></tr><tr><td>Midday</td><td>Moderate</td><td><span class="badge text-bg-info">Steady</span></td></tr><tr><td>Evening commute</td><td>High</td><td><span class="badge text-bg-warning">Peak window</span></td></tr></tbody></table><div class="muted-note">Example labels only; calculate actual periods from your dataset.</div></div></div></div>
+        <div class="col-lg-6" id="prediction"><div class="card"><div class="card-header"><h3 class="card-title">Machine learning workspace</h3></div><div class="card-body"><div class="d-flex align-items-center mb-3"><i class="bi bi-cpu fs-2 text-primary me-3"></i><div><strong>Traffic volume prediction</strong><div class="muted-note">Connect the trained model and metrics JSON</div></div></div><div class="progress mb-2" role="progressbar" aria-label="Model integration progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-info" style="width:0%"></div></div><span class="muted-note">Template section — not a trained model result.</span></div></div></div>
+      </div>
+      <div class="row" id="reports"><div class="col-12"><div class="card"><div class="card-header"><h3 class="card-title">Reports & export</h3></div><div class="card-body"><p class="mb-0">Add CSV and PDF download actions here when connecting this layout to the live Streamlit data pipeline.</p></div></div></div></div>
+      <div class="row" id="future"><div class="col-12"><div class="card"><div class="card-header"><h3 class="card-title">Future smart-city modules</h3></div><div class="card-body"><div class="row text-center"><div class="col-md-4"><i class="bi bi-wind fs-2 text-info"></i><p class="fw-semibold mt-2">Air quality</p></div><div class="col-md-4"><i class="bi bi-droplet fs-2 text-primary"></i><p class="fw-semibold mt-2">Water intelligence</p></div><div class="col-md-4"><i class="bi bi-recycle fs-2 text-success"></i><p class="fw-semibold mt-2">Waste analytics</p></div></div><div class="muted-note">Future modules require separate, documented datasets and are not active in this template.</div></div></div></div></div>
+    </div></div>
+  </main>
+  <footer class="app-footer"><strong>UrbanPulse AI</strong> · AdminLTE 4 interface starter <div class="float-end d-none d-sm-inline">Educational analytics prototype</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/js/adminlte.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('trafficChart'),{type:'line',data:{labels:['06:00','08:00','10:00','12:00','14:00','16:00','18:00','20:00'],datasets:[{label:'Illustrative traffic volume',data:[900,2800,2200,1900,2100,3300,3900,1800],borderColor:'#16b8a6',backgroundColor:'rgba(22,184,166,.12)',fill:true,tension:.38}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
+new Chart(document.getElementById('weatherChart'),{type:'doughnut',data:{labels:['Clear','Clouds','Rain','Snow'],datasets:[{data:[48,28,18,6],backgroundColor:['#16b8a6','#4f8edc','#f2b84b','#8797a8'],borderWidth:0}]},options:{responsive:true,plugins:{legend:{position:'bottom'}}}});
+document.querySelectorAll('.sidebar-menu .nav-link[href^="#"]').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.sidebar-menu .nav-link').forEach(item=>item.classList.remove('active'));link.classList.add('active')}));
+</script>
+</body>
+</html>
