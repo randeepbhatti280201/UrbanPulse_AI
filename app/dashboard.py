@@ -5,6 +5,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 import plotly.express as px
+import requests
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
