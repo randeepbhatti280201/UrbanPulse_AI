@@ -228,12 +228,12 @@ df_daily.update_layout(template="plotly_dark",paper_bgcolor="rgba(0,0,0,0)",plot
 st.plotly_chart(df_daily,use_container_width=True)
 
 
-section("06 / CITY MAP", "Google Maps-inspired light city map")
-st.markdown("Explore a clean, light street-map view with pale roads, green parks and clear labels.")
+section("06 / CITY MAP", "Google Maps-style city map")
+st.markdown("Explore a detailed, colourful street map inspired by the reference image, with road labels, parks, water and points of interest.")
 city_map = folium.Map(
     location=[44.9778, -93.2650],
     zoom_start=11,
-    tiles="CartoDB positron",
+    tiles="CartoDB Voyager",
     control_scale=True,
     prefer_canvas=True,
 )
@@ -244,7 +244,7 @@ st_folium(
     returned_objects=[],
     key="urbanpulse_light_city_map",
 )
-st.caption("Light basemap preview centered on Minneapolis, near the I-94 study region. The current UCI dataset has no latitude/longitude fields, so this map does not display traffic markers or claim to show live congestion. Map tiles require an internet connection.")
+st.caption("Map style inspired by your screenshot: detailed street labels, pale road network, green parks, blue water and points of interest. The map is centered on Minneapolis near the I-94 study region. The current UCI dataset has no latitude/longitude fields, so no traffic markers are shown. Map tiles require an internet connection.")
 
 section("07 / EXPLORE", "Peak traffic observations")
 display_cols = [c for c in ["date_time","traffic_volume","weather_main","temp","rain_1h","snow_1h","clouds_all"] if c in filtered]
