@@ -22,7 +22,7 @@ st.set_page_config(page_title="UrbanPulse AI | Smart City Intelligence", page_ic
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root { --ink:#e8f1f8; --muted:#9bb0c3; --teal:#0f8b83; --blue:#5477b8; }
+:root { --ink:#e8f1f8; --muted:#9bb0c3; --teal:#12A89D; --blue:#5477b8; }
 .stApp { background:radial-gradient(ellipse at 12% 0%,rgba(28,104,128,.25),transparent 35%),radial-gradient(ellipse at 90% 10%,rgba(46,87,155,.22),transparent 30%),#071522; color:var(--ink);font-family:'Times New Roman',Times,serif; }
 [data-testid="stHeader"] {background:rgba(7,21,34,.75);}
 [data-testid="stSidebar"] {background:linear-gradient(180deg,#0d2435,#0a1a29);border-right:1px solid rgba(125,177,205,.15);}
@@ -157,7 +157,7 @@ st.markdown("""<style>
 /* Final visual system: restrained editorial typography, less template-like UI */
 :root {
   --paper:#f5f4f0; --surface:#ffffff; --ink:#202d3a; --muted:#6e7882;
-  --line:#e4e5e1; --navy:#172f46; --teal:#16877f; --coral:#d47b63;
+  --line:#e4e5e1; --navy:#172f46; --teal:#12A89D; --coral:#d47b63;
 }
 html, body, [class*="css"] { font-family:'Inter',sans-serif; }
 .stApp { background:var(--paper)!important; color:var(--ink)!important; }
@@ -219,6 +219,96 @@ footer { visibility:hidden; }
 *, *::before, *::after { font-family: 'Times New Roman', Times, serif !important; }
 .hero:after { content: none !important; }
 </style>""", unsafe_allow_html=True)
+
+
+st.markdown("""
+<style>
+/* UrbanPulse Primary Teal theme */
+:root {
+  --up-teal: #12A89D;
+  --up-teal-dark: #0E8179;
+  --up-ink: #203449;
+  --up-muted: #687987;
+  --up-paper: #F4F7F8;
+  --up-line: #DFE8E9;
+}
+.stApp { background:var(--up-paper)!important; color:var(--up-ink)!important; }
+[data-testid="stHeader"] { background:rgba(244,247,248,.96)!important; }
+.block-container { max-width:1500px; padding-top:1.25rem!important; }
+h1,h2,h3,h4 { color:var(--up-ink)!important; }
+p,label,.stCaption,[data-testid="stMarkdownContainer"] { color:var(--up-muted); }
+[data-testid="stSidebar"] {
+  background:linear-gradient(180deg,#17364A 0%,#102B3B 100%)!important;
+  border-right:1px solid rgba(18,168,157,.22)!important;
+}
+[data-testid="stSidebar"] * { color:#EAF4F4; }
+[data-testid="stSidebar"] .admin-nav a:hover {
+  background:rgba(18,168,157,.16)!important;
+  border-left-color:var(--up-teal)!important;
+  color:#FFFFFF!important;
+}
+.admin-brand-icon {
+  background:var(--up-teal)!important;
+  box-shadow:0 7px 18px rgba(18,168,157,.24)!important;
+}
+.admin-status {
+  background:#E5F6F3!important;
+  border:1px solid #BCE7E1!important;
+  color:#087D74!important;
+}
+.admin-status:before { background:var(--up-teal)!important; }
+.hero {
+  position:relative;
+  background:linear-gradient(112deg,#173B52 0%,#20566A 72%,#147F7A 100%)!important;
+  border:1px solid rgba(18,168,157,.28)!important;
+  border-radius:13px!important;
+  box-shadow:0 12px 28px rgba(27,67,79,.10)!important;
+}
+.hero:before {
+  content:"";
+  position:absolute;
+  left:0; top:18px; bottom:18px;
+  width:4px; border-radius:0 5px 5px 0;
+  background:var(--up-teal);
+}
+.eyebrow { color:#75DED3!important; }
+.hero-copy { color:#D8E8E9!important; }
+.kpi {
+  background:#FFFFFF!important;
+  border:1px solid var(--up-line)!important;
+  border-top:3px solid var(--up-teal)!important;
+  border-radius:11px!important;
+  box-shadow:0 5px 18px rgba(31,67,76,.045)!important;
+}
+.kpi-label { color:#6C7D86!important; }
+.kpi-value { color:#173D4A!important; }
+.section-head { border-bottom:1px solid var(--up-line)!important; }
+.section-head .eyebrow { color:var(--up-teal-dark)!important; }
+.panel, div[data-testid="stMetric"], [data-testid="stPlotlyChart"], [data-testid="stDataFrame"] {
+  background:#FFFFFF!important;
+  border:1px solid var(--up-line)!important;
+  border-radius:11px!important;
+  box-shadow:0 5px 18px rgba(31,67,76,.04)!important;
+}
+.stButton>button,.stDownloadButton>button,.stFormSubmitButton>button {
+  background:var(--up-teal)!important;
+  border:1px solid var(--up-teal)!important;
+  color:#FFFFFF!important;
+  border-radius:7px!important;
+  box-shadow:0 4px 11px rgba(18,168,157,.16)!important;
+  font-weight:700!important;
+}
+.stButton>button:hover,.stDownloadButton>button:hover,.stFormSubmitButton>button:hover {
+  background:var(--up-teal-dark)!important;
+  border-color:var(--up-teal-dark)!important;
+  color:#FFFFFF!important;
+}
+.stTabs [data-baseweb="tab"] { background:#E8F0F0!important; color:#405B61!important; }
+.stTabs [aria-selected="true"] { background:#FFFFFF!important; color:var(--up-teal-dark)!important; border-bottom-color:var(--up-teal)!important; }
+[data-baseweb="select"]>div,[data-baseweb="input"]>div { border-radius:7px!important; }
+[data-testid="stAlert"] { border-radius:8px!important; }
+</style>
+""", unsafe_allow_html=True)
 
 DATA_PATH = CLEAN_PATH if CLEAN_PATH.exists() else RAW_PATH
 if not DATA_PATH.exists():
@@ -319,7 +409,7 @@ with c1:
     st.markdown("#### 🕒 Hourly traffic rhythm")
     hourly = filtered.groupby("hour", as_index=False)["traffic_volume"].mean()
     fig = px.line(hourly, x="hour", y="traffic_volume", markers=True, labels={"hour":"Hour of day","traffic_volume":"Average vehicles"})
-    fig.update_traces(line_color="#0f8b83")
+    fig.update_traces(line_color="#12A89D")
     fig.update_layout(template="plotly_white", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
     st.plotly_chart(fig, use_container_width=True)
 with c2:
@@ -340,7 +430,7 @@ c1, c2 = st.columns(2)
 with c1:
     st.markdown("#### Weekday vs weekend")
     weekend = filtered.assign(day_type=filtered["is_weekend"].map({True:"Weekend",False:"Weekday"})).groupby("day_type",as_index=False)["traffic_volume"].mean()
-    wfig = px.bar(weekend,x="day_type",y="traffic_volume",color="day_type",labels={"day_type":"Day type","traffic_volume":"Average vehicles"},color_discrete_sequence=["#0f8b83","#5477b8"])
+    wfig = px.bar(weekend,x="day_type",y="traffic_volume",color="day_type",labels={"day_type":"Day type","traffic_volume":"Average vehicles"},color_discrete_sequence=["#12A89D","#5477b8"])
     wfig.update_layout(template="plotly_white",showlegend=False,paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
     st.plotly_chart(wfig,use_container_width=True)
 with c2:
@@ -358,14 +448,14 @@ if "rain_1h" in filtered:
     rain = filtered.copy()
     rain["rain_group"] = pd.cut(pd.to_numeric(rain["rain_1h"],errors="coerce").fillna(0), bins=[-0.001,0,1,5,1000], labels=["No rain","0–1 mm","1–5 mm","Above 5 mm"])
     rain_summary = rain.groupby("rain_group",observed=False)["traffic_volume"].mean().reset_index()
-    rf = px.bar(rain_summary,x="rain_group",y="traffic_volume",labels={"rain_group":"Hourly rainfall","traffic_volume":"Average vehicles"},color_discrete_sequence=["#0f8b83"])
+    rf = px.bar(rain_summary,x="rain_group",y="traffic_volume",labels={"rain_group":"Hourly rainfall","traffic_volume":"Average vehicles"},color_discrete_sequence=["#12A89D"])
     rf.update_layout(template="plotly_white",paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
     st.plotly_chart(rf,use_container_width=True)
 
 section("05 / TIMELINE", "Daily traffic trend")
 daily = filtered.groupby("date",as_index=False)["traffic_volume"].mean()
 df_daily = px.line(daily,x="date",y="traffic_volume",labels={"date":"Date","traffic_volume":"Average vehicles"})
-df_daily.update_traces(line_color="#0f8b83")
+df_daily.update_traces(line_color="#12A89D")
 df_daily.update_layout(template="plotly_white",paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
 st.plotly_chart(df_daily,use_container_width=True)
 
