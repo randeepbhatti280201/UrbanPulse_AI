@@ -8,3 +8,5 @@ ucimlrepo
 joblib
 plotly
 reportlab
+folium
+streamlit-folium
