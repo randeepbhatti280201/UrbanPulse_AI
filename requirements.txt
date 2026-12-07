@@ -7,4 +7,4 @@ streamlit
 ucimlrepo
 joblib
 plotly
-reportlab
+reportlab\nfastapi\nuvicorn[standard]\nrequests\n
