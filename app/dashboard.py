@@ -53,6 +53,80 @@ st.markdown("""
 """, unsafe_allow_html=True)
 st.info("Historical-data prototype: observations are from I-94 in Minnesota (2012–2018), not live traffic or current Ludhiana measurements.")
 
+
+st.markdown("""
+<style>
+/* London-inspired city operations dashboard refresh */
+:root {
+  --city-ink:#172b4d; --city-muted:#64748b; --city-blue:#2457d6;
+  --city-cyan:#0ea5b7; --city-green:#0f9f83; --city-line:#e3eaf3;
+}
+.stApp {
+  background:linear-gradient(180deg,#f4f7fb 0%,#eef3f9 100%);
+  color:var(--city-ink); font-family:'DM Sans',sans-serif;
+}
+[data-testid="stHeader"] {background:rgba(244,247,251,.92);}
+.block-container {max-width:1540px;padding-top:1.15rem;padding-bottom:3rem;}
+h1,h2,h3,h4 {color:#172b4d!important;font-family:'Space Grotesk',sans-serif;}
+p,label,.stCaption,[data-testid="stMarkdownContainer"] {color:#52647d;}
+[data-testid="stSidebar"] {
+  background:linear-gradient(180deg,#102746 0%,#173b63 100%);
+  border-right:1px solid rgba(255,255,255,.08);
+}
+[data-testid="stSidebar"] * {color:#eaf2ff;}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {color:#c5d5eb;}
+.admin-brand {border-bottom:1px solid rgba(255,255,255,.16);}
+.admin-brand-icon {box-shadow:0 8px 22px rgba(14,165,183,.24);}
+.admin-nav a {color:#d7e5f6!important;border-radius:10px;padding:10px 13px;}
+.admin-nav a:hover {background:rgba(72,149,239,.18);color:#fff!important;border-left-color:#43d3d2;}
+.admin-nav-title {color:#8faaca;}
+.admin-topline {color:#64748b;border-bottom:1px solid #dce5f0;}
+.admin-status {background:#e8f8f2;border:1px solid #b9ead7;color:#087e64;}
+.admin-status:before {background:#12a77f;}
+.hero {
+  position:relative;overflow:hidden;padding:2rem 2.2rem;border:0;border-radius:22px;
+  margin-bottom:1.1rem;background:linear-gradient(115deg,#153b68 0%,#205da0 58%,#087f91 100%);
+  box-shadow:0 16px 38px rgba(25,65,112,.18);
+}
+.hero:after {
+  content:'LONDON  ·  CITY INTELLIGENCE';position:absolute;right:2rem;bottom:1.1rem;
+  color:rgba(255,255,255,.14);font:700 1rem 'Space Grotesk',sans-serif;letter-spacing:2px;
+}
+.eyebrow {color:#75e2df;letter-spacing:2.1px;}
+.hero-title {font-size:clamp(1.8rem,3vw,2.55rem);letter-spacing:-.8px;}
+.hero-copy {color:#d8e9f8;max-width:760px;line-height:1.65;}
+.kpi {
+  background:#fff;border:1px solid #e1e9f2;border-radius:16px;padding:1.1rem 1.2rem;
+  min-height:116px;box-shadow:0 7px 22px rgba(28,55,90,.055);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.kpi:hover {transform:translateY(-3px);box-shadow:0 13px 28px rgba(28,55,90,.11);border-color:#b8d4f3;}
+.kpi-label {color:#65758b;font-size:.78rem;font-weight:700;letter-spacing:.15px;}
+.kpi-value {color:#173b68;font-size:1.75rem;font-weight:700;}
+.section-head {border-bottom:1px solid #dce5f0;padding-bottom:.7rem;margin-top:2rem;}
+.section-head h2 {color:#1b3557!important;font-size:1.38rem;}
+.panel,div[data-testid="stMetric"] {
+  background:#fff;border:1px solid #e1e9f2;border-radius:16px;
+  box-shadow:0 7px 22px rgba(28,55,90,.05);
+}
+div[data-testid="stMetric"] {padding:15px 17px;}
+[data-testid="stPlotlyChart"],[data-testid="stDataFrame"] {
+  border:1px solid #dce5f0;border-radius:15px;overflow:hidden;
+  box-shadow:0 6px 18px rgba(28,55,90,.045);background:#fff;
+}
+.stTabs [data-baseweb="tab-list"] {gap:7px;}
+.stTabs [data-baseweb="tab"] {background:#e7eef7;border-radius:9px 9px 0 0;color:#244568;}
+.stButton>button,.stDownloadButton>button,.stFormSubmitButton>button {
+  background:linear-gradient(100deg,#2457d6,#0e9daf);color:white;border:0;
+  border-radius:10px;font-weight:700;box-shadow:0 5px 13px rgba(36,87,214,.17);
+}
+.stButton>button:hover,.stDownloadButton>button:hover {border:0;color:white;filter:brightness(1.06);}
+[data-testid="stAlert"] {border-radius:12px;}
+footer {visibility:hidden;}
+</style>
+""", unsafe_allow_html=True)
+
+
 st.markdown("""<style>
 # MainMenu {visibility:hidden;}
 [data-testid="stSidebar"] {min-width: 285px;}
