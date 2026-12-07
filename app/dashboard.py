@@ -5,7 +5,8 @@ from pathlib import Path
 import joblib
 import pandas as pd
 import plotly.express as px
-import pydeck as pdk
+import folium
+from streamlit_folium import st_folium
 import requests
 import streamlit as st
 
@@ -624,8 +625,7 @@ with st.container(border=True):
             st.error(f"API request failed: {exc}")
 
 st.markdown("#### Ludhiana road map")
-st.caption("Choose a road above to highlight its representative location on the map. Pins identify corridor reference points, not full road boundaries or live traffic conditions.")
-ROAD_MAP_POINTS = [
+st.caption("Choose a road above to highlight its representative location on the map. Pins identify corridor reference points, not full road boundarieROAD_MAP_POINTS = [
     {"road": "Ferozepur Road", "id": "ferozepur_road", "position": [75.81661, 30.89669]},
     {"road": "GT Road", "id": "gt_road", "position": [75.85000, 30.91200]},
     {"road": "Pakhowal Road", "id": "pakhowal_road", "position": [75.821115, 30.882361]},
@@ -635,52 +635,40 @@ ROAD_MAP_POINTS = [
     {"road": "Dugri Road", "id": "dugri_road", "position": [75.849563, 30.887601]},
 ]
 selected_id = ROAD_OPTIONS[selected_road]
-map_points = [
-    {**point, "color": [13, 148, 136, 220] if point["id"] == selected_id else [39, 91, 135, 190],
-     "radius": 230 if point["id"] == selected_id else 150}
-    for point in ROAD_MAP_POINTS
-]
-map_layers = [
-    pdk.Layer(
-        "ScatterplotLayer",
-        data=map_points,
-        get_position="position",
-        get_fill_color="color",
-        get_line_color=[255, 255, 255, 230],
-        get_radius="radius",
-        line_width_min_pixels=2,
-        stroked=True,
-        filled=True,
-        pickable=True,
-        auto_highlight=True,
-    ),
-    pdk.Layer(
-        "TextLayer",
-        data=map_points,
-        get_position="position",
-        get_text="road",
-        get_size=13,
-        get_color=[35, 49, 66, 255],
-        get_pixel_offset=[0, -18],
-        get_alignment_baseline="'bottom'",
-        billboard=True,
-        font_family="Arial",
-        font_weight=600,
-    ),
-]
-traffic_map = pdk.Deck(
-    layers=map_layers,
-    initial_view_state=pdk.ViewState(
-        latitude=30.9000,
-        longitude=75.8650,
-        zoom=10.7,
-        pitch=0,
-        bearing=0,
-    ),
-    map_style="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
-    tooltip={"text": "{road}"},
+
+# OpenStreetMap Standard tiles match the colourful reference map:
+# detailed building footprints, white/yellow roads, green parks and POI labels.
+traffic_map = folium.Map(
+    location=[30.9000, 75.8650],
+    zoom_start=12,
+    tiles="OpenStreetMap",
+    control_scale=True,
+    prefer_canvas=True,
 )
-st.pydeck_chart(traffic_map, use_container_width=True, height=440)
+
+for point in ROAD_MAP_POINTS:
+    is_selected = point["id"] == selected_id
+    folium.CircleMarker(
+        location=[point["position"][1], point["position"][0]],
+        radius=9 if is_selected else 6,
+        color="#ffffff",
+        weight=2,
+        fill=True,
+        fill_color="#12A89D" if is_selected else "#2878B9",
+        fill_opacity=0.95,
+        tooltip=point["road"],
+        popup=f"{point['road']} — representative corridor point, not a live traffic reading",
+    ).add_to(traffic_map)
+
+st_folium(
+    traffic_map,
+    height=440,
+    use_container_width=True,
+    returned_objects=[],
+    key="urbanpulse_openstreetmap_ludhiana",
+)
+
+tainer_width=True, height=440)
 
 st.caption("Data integrity: the existing Minnesota traffic model is not used for Ludhiana. Road-specific predictions remain disabled until local traffic data is collected and a Ludhiana model is trained.")
 
