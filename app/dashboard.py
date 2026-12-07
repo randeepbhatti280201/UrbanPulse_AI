@@ -6,6 +6,8 @@ import joblib
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+import folium
+from streamlit_folium import st_folium
 
 ROOT = Path(__file__).resolve().parents[1]
 CLEAN_PATH = ROOT / "data" / "processed" / "traffic_cleaned.csv"
@@ -115,6 +117,7 @@ with st.sidebar:
       <a href="#heatmap">▥ &nbsp; Peak Hours Heatmap</a>
       <a href="#comparisons">☁ &nbsp; Weather Impact</a>
       <a href="#timeline">⌁ &nbsp; Traffic Timeline</a>
+      <a href="#city-map">⌖ &nbsp; City Map</a>
       <a href="#explore">☷ &nbsp; Peak Observations</a>
       <a href="#machine-learning">✧ &nbsp; ML Predictions</a>
       <a href="#reports">⇩ &nbsp; Reports & Export</a>
@@ -145,7 +148,7 @@ if filtered.empty:
     st.stop()
 
 def section(number, name):
-    slug = {"01 / OVERVIEW":"overview","02 / PATTERNS":"patterns","03 / HEATMAP":"heatmap","04 / COMPARISONS":"comparisons","05 / TIMELINE":"timeline","06 / EXPLORE":"explore","07 / MACHINE LEARNING":"machine-learning","08 / REPORTS":"reports","09 / PROJECT SCOPE":"project-scope"}.get(number, "section")
+    slug = {"01 / OVERVIEW":"overview","02 / PATTERNS":"patterns","03 / HEATMAP":"heatmap","04 / COMPARISONS":"comparisons","05 / TIMELINE":"timeline","06 / CITY MAP":"city-map","07 / EXPLORE":"explore","08 / MACHINE LEARNING":"machine-learning","09 / REPORTS":"reports","10 / PROJECT SCOPE":"project-scope"}.get(number, "section")
     st.markdown(f'<div id="{slug}" class="section-head"><span class="eyebrow">{number}</span><h2>{name}</h2></div>', unsafe_allow_html=True)
 
 section("01 / OVERVIEW", "Traffic at a glance")
@@ -224,12 +227,31 @@ df_daily.update_traces(line_color="#36d6c3")
 df_daily.update_layout(template="plotly_dark",paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
 st.plotly_chart(df_daily,use_container_width=True)
 
-section("06 / EXPLORE", "Peak traffic observations")
+
+section("06 / CITY MAP", "Google Maps-inspired light city map")
+st.markdown("Explore a clean, light street-map view with pale roads, green parks and clear labels.")
+city_map = folium.Map(
+    location=[44.9778, -93.2650],
+    zoom_start=11,
+    tiles="CartoDB positron",
+    control_scale=True,
+    prefer_canvas=True,
+)
+st_folium(
+    city_map,
+    height=540,
+    use_container_width=True,
+    returned_objects=[],
+    key="urbanpulse_light_city_map",
+)
+st.caption("Light basemap preview centered on Minneapolis, near the I-94 study region. The current UCI dataset has no latitude/longitude fields, so this map does not display traffic markers or claim to show live congestion. Map tiles require an internet connection.")
+
+section("07 / EXPLORE", "Peak traffic observations")
 display_cols = [c for c in ["date_time","traffic_volume","weather_main","temp","rain_1h","snow_1h","clouds_all"] if c in filtered]
 st.dataframe(filtered.nlargest(15,"traffic_volume")[display_cols],use_container_width=True,hide_index=True)
 st.download_button("⬇️ Export filtered data (CSV)",data=filtered.to_csv(index=False).encode("utf-8"),file_name="urbanpulse_filtered_traffic.csv",mime="text/csv")
 
-section("07 / MACHINE LEARNING", "Fast prediction model performance")
+section("08 / MACHINE LEARNING", "Fast prediction model performance")
 if METRICS_PATH.exists():
     metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
     a,b,c = st.columns(3)
@@ -280,14 +302,14 @@ if MODEL_PATH.exists():
         st.metric("Estimated vehicles in one hour",f"{estimate:,.0f}")
         st.caption("This is a model estimate based on historical data, not a live traffic count.")
 
-section("08 / REPORTS", "Export your analysis")
+section("09 / REPORTS", "Export your analysis")
 if REPORT_PATH.exists():
     st.download_button("📄 Download generated PDF report",data=REPORT_PATH.read_bytes(),file_name="UrbanPulse_Traffic_Report.pdf",mime="application/pdf")
 else:
     st.info("Generate a PDF report from the VS Code terminal using the command below.")
     st.code("python -m src.generate_report",language="cmd")
 
-section("09 / PROJECT SCOPE", "About UrbanPulse AI")
+section("10 / PROJECT SCOPE", "About UrbanPulse AI")
 st.markdown("""
 <div class="panel">
 <b>Current working module:</b> historical traffic analysis and prediction.<br><br>
