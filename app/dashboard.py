@@ -311,7 +311,7 @@ p,label,.stCaption,[data-testid="stMarkdownContainer"] { color:var(--up-muted); 
 """, unsafe_allow_html=True)
 
 
-st.markdown("""
+st.markdown(r"""
 <style>
 /* UrbanPulse Mint Green visual theme */
 :root {
