@@ -19,22 +19,22 @@ st.set_page_config(page_title="UrbanPulse AI | Smart City Intelligence", page_ic
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
-:root { --ink:#e8f1f8; --muted:#9bb0c3; --teal:#36d6c3; --blue:#62a8ff; }
-.stApp { background:radial-gradient(ellipse at 12% 0%,rgba(28,104,128,.25),transparent 35%),radial-gradient(ellipse at 90% 10%,rgba(46,87,155,.22),transparent 30%),#071522; color:var(--ink);font-family:'DM Sans',sans-serif; }
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root { --ink:#e8f1f8; --muted:#9bb0c3; --teal:#0f8b83; --blue:#5477b8; }
+.stApp { background:radial-gradient(ellipse at 12% 0%,rgba(28,104,128,.25),transparent 35%),radial-gradient(ellipse at 90% 10%,rgba(46,87,155,.22),transparent 30%),#071522; color:var(--ink);font-family:'Inter',sans-serif; }
 [data-testid="stHeader"] {background:rgba(7,21,34,.75);}
 [data-testid="stSidebar"] {background:linear-gradient(180deg,#0d2435,#0a1a29);border-right:1px solid rgba(125,177,205,.15);}
 [data-testid="stSidebar"] * {color:#dceaf4;}
 .block-container {padding-top:2rem;padding-bottom:3rem;max-width:1500px;}
-h1,h2,h3 {font-family:'Space Grotesk',sans-serif;color:#f2f8fc;}
+h1,h2,h3 {font-family:'Manrope',sans-serif;color:#f2f8fc;}
 p,label,.stCaption {color:#b5c7d6;}
 .hero {padding:1.7rem 1.9rem;border:1px solid rgba(91,190,204,.25);border-radius:22px;margin-bottom:1.2rem;background:linear-gradient(115deg,rgba(17,63,78,.92),rgba(17,40,66,.9));}
 .eyebrow {color:#5ce0cf;text-transform:uppercase;font-size:.72rem;font-weight:800;letter-spacing:2px;}
-.hero-title {font-family:'Space Grotesk',sans-serif;color:#f5fbff;font-size:2.25rem;font-weight:700;margin:.3rem 0;}
+.hero-title {font-family:'Manrope',sans-serif;color:#f5fbff;font-size:2.25rem;font-weight:700;margin:.3rem 0;}
 .hero-copy {color:#b9d0df;font-size:1rem;max-width:850px;}
 .kpi {background:linear-gradient(145deg,rgba(19,47,66,.98),rgba(12,32,49,.98));border:1px solid rgba(112,171,195,.2);border-radius:17px;padding:1rem 1.15rem;min-height:115px;}
 .kpi-label {color:#9fb9ca;font-size:.8rem;font-weight:600;}
-.kpi-value {color:#f2fbff;font-family:'Space Grotesk',sans-serif;font-size:1.7rem;font-weight:700;margin-top:.45rem;}
+.kpi-value {color:#f2fbff;font-family:'Manrope',sans-serif;font-size:1.7rem;font-weight:700;margin-top:.45rem;}
 .section-head {margin:1.8rem 0 .8rem;padding-bottom:.5rem;border-bottom:1px solid rgba(123,177,199,.18);}
 .panel {background:rgba(14,35,52,.72);border:1px solid rgba(112,171,195,.18);border-radius:17px;padding:1rem 1.1rem;}
 div[data-testid="stMetric"] {background:rgba(14,35,52,.75);border:1px solid rgba(112,171,195,.18);padding:14px 16px;border-radius:15px;}
@@ -63,11 +63,11 @@ st.markdown("""
 }
 .stApp {
   background:linear-gradient(180deg,#f4f7fb 0%,#eef3f9 100%);
-  color:var(--city-ink); font-family:'DM Sans',sans-serif;
+  color:var(--city-ink); font-family:'Inter',sans-serif;
 }
 [data-testid="stHeader"] {background:rgba(244,247,251,.92);}
 .block-container {max-width:1540px;padding-top:1.15rem;padding-bottom:3rem;}
-h1,h2,h3,h4 {color:#172b4d!important;font-family:'Space Grotesk',sans-serif;}
+h1,h2,h3,h4 {color:#172b4d!important;font-family:'Manrope',sans-serif;}
 p,label,.stCaption,[data-testid="stMarkdownContainer"] {color:#52647d;}
 [data-testid="stSidebar"] {
   background:linear-gradient(180deg,#102746 0%,#173b63 100%);
@@ -90,7 +90,7 @@ p,label,.stCaption,[data-testid="stMarkdownContainer"] {color:#52647d;}
 }
 .hero:after {
   content:'LONDON  ·  CITY INTELLIGENCE';position:absolute;right:2rem;bottom:1.1rem;
-  color:rgba(255,255,255,.14);font:700 1rem 'Space Grotesk',sans-serif;letter-spacing:2px;
+  color:rgba(255,255,255,.14);font:700 1rem 'Manrope',sans-serif;letter-spacing:2px;
 }
 .eyebrow {color:#75e2df;letter-spacing:2.1px;}
 .hero-title {font-size:clamp(1.8rem,3vw,2.55rem);letter-spacing:-.8px;}
@@ -133,7 +133,7 @@ st.markdown("""<style>
 [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:.65rem;}
 .admin-brand {display:flex;align-items:center;gap:12px;padding:14px 12px;margin:0 0 18px;border-bottom:1px solid rgba(148,163,184,.2);}
 .admin-brand-icon {width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#0ea5a4,#2563eb);font-size:23px;}
-.admin-brand-name {font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:800;color:#f8fafc;line-height:1.2;}
+.admin-brand-name {font-family:'Manrope',sans-serif;font-size:1.05rem;font-weight:800;color:#f8fafc;line-height:1.2;}
 .admin-brand-sub {font-size:.68rem;letter-spacing:1.4px;color:#94a3b8;text-transform:uppercase;margin-top:4px;}
 .admin-nav-title {font-size:.68rem;font-weight:800;letter-spacing:1.5px;color:#71869a;padding:10px 12px 4px;}
 .admin-nav a {display:block;text-decoration:none!important;color:#cbd5e1!important;padding:9px 12px;margin:3px 0;border-radius:8px;font-size:.88rem;border-left:3px solid transparent;}
@@ -148,6 +148,70 @@ st.markdown("""<style>
 .stTabs [data-baseweb="tab-list"] {gap:8px;}
 .stTabs [data-baseweb="tab"] {background:rgba(14,35,52,.8);border-radius:9px 9px 0 0;padding:9px 15px;}
 </style>""", unsafe_allow_html=True)
+
+
+<style>
+/* Final visual system: restrained editorial typography, less template-like UI */
+:root {
+  --paper:#f5f4f0; --surface:#ffffff; --ink:#202d3a; --muted:#6e7882;
+  --line:#e4e5e1; --navy:#172f46; --teal:#16877f; --coral:#d47b63;
+}
+html, body, [class*="css"] { font-family:'Inter',sans-serif; }
+.stApp { background:var(--paper)!important; color:var(--ink)!important; }
+[data-testid="stHeader"] { background:rgba(245,244,240,.96)!important; }
+.block-container { max-width:1480px; padding-top:1.35rem!important; }
+h1,h2,h3,h4,.hero-title,.admin-brand-name,.kpi-value {
+  font-family:'Manrope',sans-serif!important; letter-spacing:-.035em;
+}
+h1,h2,h3,h4 { color:var(--ink)!important; }
+p,label,.stCaption,[data-testid="stMarkdownContainer"] { color:var(--muted); }
+[data-testid="stSidebar"] {
+  background:#172f46!important; border-right:1px solid #294257!important;
+}
+[data-testid="stSidebar"] * { font-family:'Inter',sans-serif; }
+[data-testid="stSidebar"] .admin-brand { padding:16px 10px 19px; }
+.admin-brand-icon { border-radius:10px!important; background:#236b70!important; box-shadow:none!important; }
+.admin-brand-name { font-size:1rem!important; letter-spacing:-.02em!important; }
+.admin-brand-sub,.admin-nav-title { letter-spacing:1.25px!important; }
+.admin-nav a { border-radius:6px!important; padding:9px 11px!important; font-size:.82rem!important; }
+.admin-nav a:hover { background:rgba(255,255,255,.08)!important; border-left-color:#e1a18a!important; }
+.admin-topline { color:#818b91!important; font-size:.7rem!important; letter-spacing:1.15px; text-transform:uppercase; }
+.admin-status { border-radius:4px!important; background:#e7f1ec!important; color:#356c5a!important; border:1px solid #d2e3d9!important; }
+.hero {
+  border-radius:8px!important; padding:2.15rem 2.25rem!important;
+  background:#1b3a53!important; box-shadow:none!important; margin-bottom:1.25rem!important;
+}
+.hero:after { color:rgba(255,255,255,.12)!important; font-size:.78rem!important; letter-spacing:2.5px!important; }
+.eyebrow { color:#9bc8bc!important; font-size:.65rem!important; letter-spacing:1.8px!important; }
+.hero-title { color:#fff!important; font-size:clamp(1.9rem,3vw,2.55rem)!important; font-weight:700!important; line-height:1.15!important; }
+.hero-copy { color:#d2dedf!important; font-size:.94rem!important; line-height:1.75!important; }
+.section-head { border-bottom:1px solid #d9dcd7!important; margin:2.1rem 0 .9rem!important; padding-bottom:.65rem!important; }
+.section-head h2 { font-size:1.28rem!important; font-weight:700!important; letter-spacing:-.04em!important; }
+.kpi {
+  background:var(--surface)!important; border:1px solid var(--line)!important;
+  border-radius:9px!important; box-shadow:none!important; min-height:108px!important;
+  padding:1.05rem 1.1rem!important; transition:border-color .15s ease!important;
+}
+.kpi:hover { transform:none!important; border-color:#9bbdb4!important; box-shadow:none!important; }
+.kpi-label { color:#727d84!important; font-size:.72rem!important; font-weight:600!important; }
+.kpi-value { color:#203c53!important; font-size:1.65rem!important; font-weight:700!important; }
+.panel,div[data-testid="stMetric"],[data-testid="stPlotlyChart"],[data-testid="stDataFrame"] {
+  background:#fff!important; border:1px solid var(--line)!important;
+  border-radius:9px!important; box-shadow:none!important;
+}
+div[data-testid="stMetric"] { padding:14px 16px!important; }
+[data-testid="stPlotlyChart"],[data-testid="stDataFrame"] { overflow:hidden!important; }
+.stTabs [data-baseweb="tab"] { background:#ecece7!important; color:#44535e!important; border-radius:5px 5px 0 0!important; }
+.stTabs [aria-selected="true"] { background:#fff!important; color:#1c756e!important; }
+.stButton>button,.stDownloadButton>button,.stFormSubmitButton>button {
+  background:#1d716d!important; border:1px solid #1d716d!important;
+  border-radius:6px!important; box-shadow:none!important; font-weight:600!important;
+}
+.stButton>button:hover,.stDownloadButton>button:hover { background:#165c59!important; border-color:#165c59!important; }
+[data-baseweb="select"]>div,[data-baseweb="input"]>div { border-radius:6px!important; }
+[data-testid="stAlert"] { border-radius:7px!important; }
+footer { visibility:hidden; }
+</style>
 
 DATA_PATH = CLEAN_PATH if CLEAN_PATH.exists() else RAW_PATH
 if not DATA_PATH.exists():
@@ -248,19 +312,19 @@ with c1:
     st.markdown("#### 🕒 Hourly traffic rhythm")
     hourly = filtered.groupby("hour", as_index=False)["traffic_volume"].mean()
     fig = px.line(hourly, x="hour", y="traffic_volume", markers=True, labels={"hour":"Hour of day","traffic_volume":"Average vehicles"})
-    fig.update_traces(line_color="#36d6c3")
-    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+    fig.update_traces(line_color="#0f8b83")
+    fig.update_layout(template="plotly_white", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
     st.plotly_chart(fig, use_container_width=True)
 with c2:
     st.markdown("#### 📊 Traffic volume distribution")
-    hist = px.histogram(filtered, x="traffic_volume", nbins=20, labels={"traffic_volume":"Vehicles per hour"}, color_discrete_sequence=["#62a8ff"])
-    hist.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+    hist = px.histogram(filtered, x="traffic_volume", nbins=20, labels={"traffic_volume":"Vehicles per hour"}, color_discrete_sequence=["#5477b8"])
+    hist.update_layout(template="plotly_white", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
     st.plotly_chart(hist, use_container_width=True)
 
 section("03 / HEATMAP", "Find busy days and hours")
 heat = filtered.pivot_table(index="day_name", columns="hour", values="traffic_volume", aggfunc="mean").reindex(day_order)
 heat_fig = px.imshow(heat, aspect="auto", color_continuous_scale="Teal", labels={"x":"Hour of day","y":"Day of week","color":"Avg. vehicles"})
-heat_fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+heat_fig.update_layout(template="plotly_white", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
 st.plotly_chart(heat_fig, use_container_width=True)
 st.caption("Each cell shows the average hourly traffic for that weekday. Darker/lighter intensity follows the displayed colour scale.")
 
@@ -269,15 +333,15 @@ c1, c2 = st.columns(2)
 with c1:
     st.markdown("#### Weekday vs weekend")
     weekend = filtered.assign(day_type=filtered["is_weekend"].map({True:"Weekend",False:"Weekday"})).groupby("day_type",as_index=False)["traffic_volume"].mean()
-    wfig = px.bar(weekend,x="day_type",y="traffic_volume",color="day_type",labels={"day_type":"Day type","traffic_volume":"Average vehicles"},color_discrete_sequence=["#36d6c3","#62a8ff"])
-    wfig.update_layout(template="plotly_dark",showlegend=False,paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
+    wfig = px.bar(weekend,x="day_type",y="traffic_volume",color="day_type",labels={"day_type":"Day type","traffic_volume":"Average vehicles"},color_discrete_sequence=["#0f8b83","#5477b8"])
+    wfig.update_layout(template="plotly_white",showlegend=False,paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
     st.plotly_chart(wfig,use_container_width=True)
 with c2:
     st.markdown("#### Average traffic by weather")
     if "weather_main" in filtered:
         weather = filtered.groupby("weather_main",as_index=False)["traffic_volume"].mean().sort_values("traffic_volume",ascending=False)
-        wf = px.bar(weather,x="weather_main",y="traffic_volume",labels={"weather_main":"Weather","traffic_volume":"Average vehicles"},color_discrete_sequence=["#62a8ff"])
-        wf.update_layout(template="plotly_dark",paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
+        wf = px.bar(weather,x="weather_main",y="traffic_volume",labels={"weather_main":"Weather","traffic_volume":"Average vehicles"},color_discrete_sequence=["#5477b8"])
+        wf.update_layout(template="plotly_white",paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(wf,use_container_width=True)
     else:
         st.info("Weather column is not available.")
@@ -287,15 +351,15 @@ if "rain_1h" in filtered:
     rain = filtered.copy()
     rain["rain_group"] = pd.cut(pd.to_numeric(rain["rain_1h"],errors="coerce").fillna(0), bins=[-0.001,0,1,5,1000], labels=["No rain","0–1 mm","1–5 mm","Above 5 mm"])
     rain_summary = rain.groupby("rain_group",observed=False)["traffic_volume"].mean().reset_index()
-    rf = px.bar(rain_summary,x="rain_group",y="traffic_volume",labels={"rain_group":"Hourly rainfall","traffic_volume":"Average vehicles"},color_discrete_sequence=["#36d6c3"])
-    rf.update_layout(template="plotly_dark",paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
+    rf = px.bar(rain_summary,x="rain_group",y="traffic_volume",labels={"rain_group":"Hourly rainfall","traffic_volume":"Average vehicles"},color_discrete_sequence=["#0f8b83"])
+    rf.update_layout(template="plotly_white",paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
     st.plotly_chart(rf,use_container_width=True)
 
 section("05 / TIMELINE", "Daily traffic trend")
 daily = filtered.groupby("date",as_index=False)["traffic_volume"].mean()
 df_daily = px.line(daily,x="date",y="traffic_volume",labels={"date":"Date","traffic_volume":"Average vehicles"})
-df_daily.update_traces(line_color="#36d6c3")
-df_daily.update_layout(template="plotly_dark",paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
+df_daily.update_traces(line_color="#0f8b83")
+df_daily.update_layout(template="plotly_white",paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
 st.plotly_chart(df_daily,use_container_width=True)
 
 section("06 / EXPLORE", "Peak traffic observations")
@@ -319,7 +383,7 @@ if COMPARISON_PATH.exists():
     comparison = pd.read_csv(COMPARISON_PATH)
     st.dataframe(comparison,use_container_width=True,hide_index=True)
     cmpfig = px.bar(comparison,x="model",y="rmse",color="model",labels={"model":"Algorithm","rmse":"RMSE (lower is better)"})
-    cmpfig.update_layout(template="plotly_dark",showlegend=False,paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
+    cmpfig.update_layout(template="plotly_white",showlegend=False,paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
     st.plotly_chart(cmpfig,use_container_width=True)
 else:
     st.caption("Run python -m src.compare_models to compare Linear Regression and Decision Tree (Random Forest removed).")
