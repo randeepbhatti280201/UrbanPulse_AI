@@ -625,7 +625,9 @@ with st.container(border=True):
             st.error(f"API request failed: {exc}")
 
 st.markdown("#### Ludhiana road map")
-st.caption("Choose a road above to highlight its representative location on the map. Pins identify corridor reference points, not full road boundarieROAD_MAP_POINTS = [
+st.caption("Choose a road above to highlight its representative location on the map. Pins identify corridor reference points, not full road boundaries or live traffic conditions.")
+
+ROAD_MAP_POINTS = [
     {"road": "Ferozepur Road", "id": "ferozepur_road", "position": [75.81661, 30.89669]},
     {"road": "GT Road", "id": "gt_road", "position": [75.85000, 30.91200]},
     {"road": "Pakhowal Road", "id": "pakhowal_road", "position": [75.821115, 30.882361]},
@@ -636,11 +638,11 @@ st.caption("Choose a road above to highlight its representative location on the 
 ]
 selected_id = ROAD_OPTIONS[selected_road]
 
-# OpenStreetMap Standard tiles match the colourful reference map:
-# detailed building footprints, white/yellow roads, green parks and POI labels.
+# Standard OpenStreetMap tiles reproduce the colourful reference-map style:
+# detailed building footprints, white local roads, yellow main roads and green parks.
 traffic_map = folium.Map(
     location=[30.9000, 75.8650],
-    zoom_start=12,
+    zoom_start=13,
     tiles="OpenStreetMap",
     control_scale=True,
     prefer_canvas=True,
@@ -667,8 +669,6 @@ st_folium(
     returned_objects=[],
     key="urbanpulse_openstreetmap_ludhiana",
 )
-
-tainer_width=True, height=440)
 
 st.caption("Data integrity: the existing Minnesota traffic model is not used for Ludhiana. Road-specific predictions remain disabled until local traffic data is collected and a Ludhiana model is trained.")
 
