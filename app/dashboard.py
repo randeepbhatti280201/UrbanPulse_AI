@@ -21,7 +21,7 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root { --ink:#e8f1f8; --muted:#9bb0c3; --teal:#0f8b83; --blue:#5477b8; }
-.stApp { background:radial-gradient(ellipse at 12% 0%,rgba(28,104,128,.25),transparent 35%),radial-gradient(ellipse at 90% 10%,rgba(46,87,155,.22),transparent 30%),#071522; color:var(--ink);font-family:'Inter',sans-serif; }
+.stApp { background:radial-gradient(ellipse at 12% 0%,rgba(28,104,128,.25),transparent 35%),radial-gradient(ellipse at 90% 10%,rgba(46,87,155,.22),transparent 30%),#071522; color:var(--ink);font-family:'Times New Roman',Times,serif; }
 [data-testid="stHeader"] {background:rgba(7,21,34,.75);}
 [data-testid="stSidebar"] {background:linear-gradient(180deg,#0d2435,#0a1a29);border-right:1px solid rgba(125,177,205,.15);}
 [data-testid="stSidebar"] * {color:#dceaf4;}
@@ -46,7 +46,7 @@ footer {visibility:hidden;}
 st.markdown("""
 <div class="admin-topline"><span>SMART CITY INTELLIGENCE / TRAFFIC MODULE</span><span class="admin-status">Analytics workspace</span></div>
 <div class="hero">
- <div class="eyebrow">UrbanPulse AI · AdminLTE-inspired Control Center</div>
+ <div class="eyebrow">UrbanPulse AI · Traffic Intelligence</div>
  <div class="hero-title">See the city. Understand the flow.</div>
  <div class="hero-copy">Explore historical traffic, discover peak periods, compare weather patterns and estimate traffic volume with a fast Decision Tree model.</div>
 </div>
@@ -63,7 +63,7 @@ st.markdown("""
 }
 .stApp {
   background:linear-gradient(180deg,#f4f7fb 0%,#eef3f9 100%);
-  color:var(--city-ink); font-family:'Inter',sans-serif;
+  color:var(--city-ink); font-family:'Times New Roman',Times,serif;
 }
 [data-testid="stHeader"] {background:rgba(244,247,251,.92);}
 .block-container {max-width:1540px;padding-top:1.15rem;padding-bottom:3rem;}
@@ -150,7 +150,8 @@ st.markdown("""<style>
 </style>""", unsafe_allow_html=True)
 
 
-<style>
+st.markdown("""<style>
+/* Final visual system: restrained editorial typography, less template-like UI */
 /* Final visual system: restrained editorial typography, less template-like UI */
 :root {
   --paper:#f5f4f0; --surface:#ffffff; --ink:#202d3a; --muted:#6e7882;
@@ -161,7 +162,7 @@ html, body, [class*="css"] { font-family:'Inter',sans-serif; }
 [data-testid="stHeader"] { background:rgba(245,244,240,.96)!important; }
 .block-container { max-width:1480px; padding-top:1.35rem!important; }
 h1,h2,h3,h4,.hero-title,.admin-brand-name,.kpi-value {
-  font-family:'Manrope',sans-serif!important; letter-spacing:-.035em;
+  font-family:'Times New Roman',Times,serif!important; letter-spacing:0;
 }
 h1,h2,h3,h4 { color:var(--ink)!important; }
 p,label,.stCaption,[data-testid="stMarkdownContainer"] { color:var(--muted); }
@@ -211,7 +212,11 @@ div[data-testid="stMetric"] { padding:14px 16px!important; }
 [data-baseweb="select"]>div,[data-baseweb="input"]>div { border-radius:6px!important; }
 [data-testid="stAlert"] { border-radius:7px!important; }
 footer { visibility:hidden; }
-</style>
+
+/* Use a traditional editorial typeface consistently across the interface. */
+*, *::before, *::after { font-family: 'Times New Roman', Times, serif !important; }
+.hero:after { content: none !important; }
+</style>""", unsafe_allow_html=True)
 
 DATA_PATH = CLEAN_PATH if CLEAN_PATH.exists() else RAW_PATH
 if not DATA_PATH.exists():
