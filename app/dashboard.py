@@ -423,6 +423,58 @@ if MODEL_PATH.exists():
         st.metric("Estimated vehicles in one hour",f"{estimate:,.0f}")
         st.caption("This is a model estimate based on historical data, not a live traffic count.")
 
+
+section("07A / LUDHIANA", "Location-based traffic prediction")
+st.markdown("Select a road in Ludhiana and request a forecast for a chosen time. This feature uses a separate Ludhiana API and will only return a prediction after a local model is trained.")
+ROAD_OPTIONS = {
+    "Ferozepur Road · South-west Ludhiana": "ferozepur_road",
+    "GT Road · Central / east Ludhiana": "gt_road",
+    "Pakhowal Road · South Ludhiana": "pakhowal_road",
+    "Chandigarh Road · East Ludhiana": "chandigarh_road",
+    "Jalandhar Bypass · North Ludhiana": "jalandhar_bypass",
+    "Gill Road · South Ludhiana": "gill_road",
+    "Dugri Road · South Ludhiana": "dugri_road",
+}
+with st.container(border=True):
+    loc_col, time_col = st.columns(2)
+    with loc_col:
+        selected_road = st.selectbox("Select road / corridor", list(ROAD_OPTIONS.keys()), key="ludhiana_road")
+        prediction_date = st.date_input("Prediction date", value=pd.Timestamp.now().date(), key="ludhiana_date")
+    with time_col:
+        prediction_clock = st.time_input("Prediction time", value=pd.Timestamp.now().time().replace(second=0, microsecond=0), key="ludhiana_time")
+        local_temp = st.number_input("Expected temperature (°C)", min_value=-10.0, max_value=60.0, value=25.0, step=0.5, key="ludhiana_temp")
+    weather_col, rain_col = st.columns(2)
+    with weather_col:
+        local_weather = st.selectbox("Weather condition", ["Clear", "Clouds", "Rain", "Drizzle", "Fog", "Haze", "Thunderstorm"], key="ludhiana_weather")
+    with rain_col:
+        local_rain = st.number_input("Expected rainfall (mm in 1 hour)", min_value=0.0, max_value=500.0, value=0.0, step=0.5, key="ludhiana_rain")
+    api_url = st.text_input("FastAPI address", value="http://127.0.0.1:8000", help="Keep the FastAPI server running in a separate terminal.", key="ludhiana_api_url").rstrip("/")
+    if st.button("Get location-based prediction", type="primary", use_container_width=True, key="ludhiana_predict"):
+        request_body = {
+            "location_id": ROAD_OPTIONS[selected_road],
+            "prediction_time": f"{prediction_date.isoformat()}T{prediction_clock.isoformat()}",
+            "temperature_c": local_temp,
+            "rain_1h_mm": local_rain,
+            "weather": local_weather,
+        }
+        try:
+            response = requests.post(f"{api_url}/traffic/predict", json=request_body, timeout=12)
+            if response.status_code == 200:
+                result = response.json()
+                st.success(f"Prediction for {result['location']['name']}")
+                st.metric("Predicted vehicles per hour", f"{result['predicted_vehicles_per_hour']:,.0f}")
+                st.caption(f"Forecast time: {result['prediction_time']}")
+                st.info(result.get("congestion_note", "Congestion categories require local calibration."))
+            elif response.status_code == 503:
+                st.warning(response.json().get("detail", "The Ludhiana model is not ready yet."))
+            else:
+                st.error(response.json().get("detail", f"API returned HTTP {response.status_code}."))
+        except requests.exceptions.ConnectionError:
+            st.error("Cannot connect to FastAPI. Start it in a second VS Code terminal with: py -m uvicorn api.main:app --reload")
+        except requests.exceptions.RequestException as exc:
+            st.error(f"API request failed: {exc}")
+st.caption("Data integrity: the existing Minnesota traffic model is not used for Ludhiana. Road-specific predictions remain disabled until local traffic data is collected and a Ludhiana model is trained.")
+
 section("08 / REPORTS", "Export your analysis")
 if REPORT_PATH.exists():
     st.download_button("📄 Download generated PDF report",data=REPORT_PATH.read_bytes(),file_name="UrbanPulse_Traffic_Report.pdf",mime="application/pdf")
