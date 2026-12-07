@@ -311,6 +311,7 @@ p,label,.stCaption,[data-testid="stMarkdownContainer"] { color:var(--up-muted); 
 """, unsafe_allow_html=True)
 
 
+st.markdown("""
 <style>
 /* UrbanPulse Mint Green visual theme */
 :root {
@@ -362,6 +363,9 @@ p,label,.stCaption,[data-testid="stMarkdownContainer"] { color:var(--mint-muted)
 [data-baseweb="select"]>div,[data-baseweb="input"]>div { border-radius:7px!important; }
 [data-testid="stAlert"] { border-radius:8px!important; }
 </style>
+""", unsafe_allow_html=True)
+
+
 
 DATA_PATH = CLEAN_PATH if CLEAN_PATH.exists() else RAW_PATH
 if not DATA_PATH.exists():
