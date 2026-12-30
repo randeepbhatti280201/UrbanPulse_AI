@@ -1,0 +1,74 @@
+
+{% extends 'base.html' %}
+
+{% block body %}
+<section class="page-banner">
+    <div class="container">
+        <h1>Contact us</h1>
+        <p>Questions, suggestions or feedback about UrbanPulse AI.</p>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container split">
+        <div>
+            <h2 style="font:700 34px Georgia,serif">
+                Let's improve city information together.
+            </h2>
+
+            <p style="color:#647887;line-height:1.8">
+                Use the form to share feedback about the project,
+                road coverage or data collection. Your message will
+                be sent to the UrbanPulse AI project email.
+            </p>
+
+            <p><strong>Project location</strong><br>
+                Ludhiana, Punjab, India
+            </p>
+
+            <p><strong>Map & road data</strong><br>
+                © OpenStreetMap contributors
+            </p>
+
+            <div class="map-frame">
+                <div id="city-map"></div>
+            </div>
+        </div>
+
+        <form class="form-card" action="/contact" method="post">
+            <h2 style="font:700 26px Georgia,serif;margin-top:0">
+                Send a message
+            </h2>
+
+            {% if request.query_params.get('sent') %}
+                <p style="color:green">Your message was sent successfully!</p>
+            {% endif %}
+
+            {% if request.query_params.get('error') %}
+                <p style="color:red">Message could not be sent. Please try again.</p>
+            {% endif %}
+
+            <div class="field">
+                <label>Your name</label>
+                <input name="name" required>
+            </div>
+
+            <div class="field">
+                <label>Email address</label>
+                <input name="email" type="email" required>
+            </div>
+
+            <div class="field">
+                <label>Message</label>
+                <textarea name="message" required></textarea>
+            </div>
+
+            <button class="btn" type="submit">Send message</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>initLudhianaMap('city-map');</script>
+{% endblock %}

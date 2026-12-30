@@ -1,0 +1,29 @@
+[PASS] OpenAPI document — HTTP 200
+[PASS] GET / — HTTP 200
+[PASS] GET /about — HTTP 200
+[PASS] GET /services — HTTP 200
+[PASS] GET /blog — HTTP 200
+[PASS] GET /team — HTTP 200
+[PASS] GET /contact — HTTP 200
+[PASS] GET /map — HTTP 200
+[PASS] GET /dashboard — HTTP 200
+[PASS] GET /user/register — HTTP 200
+[PASS] GET /user/login — HTTP 200
+[PASS] GET /user/account — HTTP 200
+[PASS] GET /user/logout — HTTP 200
+[PASS] GET /health — HTTP 200
+[PASS] GET /traffic/locations — HTTP 200
+[PASS] GET /admin/login — HTTP 200
+[PASS] GET /admin/dashboard — HTTP 200
+[PASS] GET /admin/logout — HTTP 200
+[PASS] GET /traffic/locations — 7 IDs found
+[PASS] POST /traffic/predict (ferozepur_road) — HTTP 200 — {"city": "Ludhiana", "location": {"id": "ferozepur_road", "name": "Ferozepur Road", "area": "South-west Ludhiana"}, "prediction_time": "2026-12-20T22:23:00", "predicted_vehicles_pe
+[PASS] POST /traffic/predict (gt_road) — HTTP 200 — {"city": "Ludhiana", "location": {"id": "gt_road", "name": "GT Road", "area": "Central / east Ludhiana"}, "prediction_time": "2026-12-20T22:23:00", "predicted_vehicles_per_hour": 1
+[PASS] POST /traffic/predict (pakhowal_road) — HTTP 200 — {"city": "Ludhiana", "location": {"id": "pakhowal_road", "name": "Pakhowal Road", "area": "South Ludhiana"}, "prediction_time": "2026-12-20T22:23:00", "predicted_vehicles_per_hour"
+[PASS] POST /traffic/predict (chandigarh_road) — HTTP 200 — {"city": "Ludhiana", "location": {"id": "chandigarh_road", "name": "Chandigarh Road", "area": "East Ludhiana"}, "prediction_time": "2026-12-20T22:23:00", "predicted_vehicles_per_ho
+[PASS] POST /traffic/predict (jalandhar_bypass) — HTTP 200 — {"city": "Ludhiana", "location": {"id": "jalandhar_bypass", "name": "Jalandhar Bypass", "area": "North Ludhiana"}, "prediction_time": "2026-12-20T22:23:00", "predicted_vehicles_per
+[PASS] POST /traffic/predict (gill_road) — HTTP 200 — {"city": "Ludhiana", "location": {"id": "gill_road", "name": "Gill Road", "area": "South Ludhiana"}, "prediction_time": "2026-12-20T22:23:00", "predicted_vehicles_per_hour": 1218.0
+[PASS] POST /traffic/predict (dugri_road) — HTTP 200 — {"city": "Ludhiana", "location": {"id": "dugri_road", "name": "Dugri Road", "area": "South Ludhiana"}, "prediction_time": "2026-12-20T22:23:00", "predicted_vehicles_per_hour": 1516
+
+SUMMARY: 26 passed | 0 failed | 0 skipped
+This is an API smoke test, not a security audit or model-accuracy test.

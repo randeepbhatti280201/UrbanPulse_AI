@@ -1,117 +1,50 @@
-# UrbanPulse AI – Smart City Intelligence
+# UrbanPulse AI — Ludhiana Smart Mobility
 
-A beginner-friendly AI/ML project that explores urban challenges using public datasets. The current implemented module focuses on **historical traffic volume** from the UCI Metro Interstate Traffic Volume dataset.
+This version adds a multi-page FastAPI website, separate user/admin sign-in, an interactive OpenStreetMap view, a Ludhiana survey dashboard and the existing experimental traffic prediction API.
 
-## Current features
+## Setup (Windows PowerShell, from this folder)
 
-- Download, inspect and clean the historical traffic dataset.
-- Interactive dark-themed Streamlit dashboard.
-- Date, weather and weekday filters.
-- KPI cards for records, average traffic, peak traffic, busiest hour and busiest day.
-- Hourly traffic rhythm and traffic-volume distribution.
-- Day-of-week versus hour heatmap.
-- Weekday versus weekend comparison.
-- Weather and rainfall impact exploration.
-- Daily traffic trend and peak-observation table.
-- Export filtered records as CSV.
-- Fast Decision Tree traffic prediction and evaluation (Decision Tree removed to avoid long training times).
-- Compare Linear Regression and Decision Tree models.
-- Generate and download a PDF traffic analysis report.
-
-## Important data note
-
-The UCI Metro Interstate Traffic Volume dataset contains historical observations from Interstate 94 in Minnesota, USA, from 2012–2018. It is not live traffic and does not represent current traffic in Ludhiana or any other city. Model predictions are estimates based on historical patterns, not official traffic counts.
-
-Air quality, waste, water and energy are future modules. They need their own reliable, documented datasets and should not be combined as if they were measurements from the same city or period.
-
-## Folder guide
-
-- `data/raw/`: original downloaded datasets (kept out of version control).
-- `data/processed/`: cleaned datasets.
-- `src/`: reusable data, training, comparison and reporting scripts.
-- `models/`: locally generated model and metrics.
-- `reports/`: generated PDF report.
-- `app/`: Streamlit dashboard.
-
-## Setup in VS Code (Windows CMD)
-
-Run commands from the project root:
-
-```cmd
+```powershell
 py -m venv .venv
-.venv\Scripts\activate.bat
+.\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-If your existing virtual environment is already activated, do not create another one.
+If PowerShell blocks activation, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` in that terminal, then activate again.
 
-## Run the project
+## Start the website and API
 
-### 1. Download data (if not already present)
-
-```cmd
-python -m src.download_traffic
+```powershell
+$env:SESSION_SECRET = (py -c "import secrets; print(secrets.token_urlsafe(32))")
+$env:ADMIN_USERNAME = "admin"
+# Create a password hash with the command below, then paste the printed hash into ADMIN_PASSWORD_HASH.
+py -c "from pwdlib import PasswordHash; print(PasswordHash.recommended().hash(input('New admin password: ')))"
+$env:ADMIN_PASSWORD_HASH = "PASTE_HASH_HERE"
+py -m uvicorn api.main:app --reload
 ```
 
-### 2. Inspect and clean data
+Website: http://127.0.0.1:8000 · API docs: http://127.0.0.1:8000/docs
 
-```cmd
-python -m src.inspect_data
-python -m src.clean_traffic
+## Start the traffic dashboard (second terminal)
+
+```powershell
+py -m streamlit run app/dashboard.py
 ```
 
-### 3. Train the fast Decision Tree model
+Dashboard: http://localhost:8501
 
-```cmd
-python -m src.train_traffic_model
-```
+## Website pages
 
-### 4. Compare machine-learning algorithms
+Home, About, Services, Traffic Updates, Our Team, Contact, Interactive Ludhiana Map, User Register/Login and Admin Login. User accounts are stored locally in `data/urbanpulse_users.sqlite3` with hashed passwords. Admin credentials are supplied through environment variables; do not commit secrets.
 
-```cmd
-python -m src.compare_models
-```
+## Data and model limitations
 
-The comparison evaluates Linear Regression, Decision Tree and Random Forest using a time-ordered 80/20 split. Results are saved to `models/model_comparison.csv`.
+The original Ludhiana survey file contains four observed 15-minute records and is kept unchanged. A separate file, `data/surveys/ludhiana_traffic_synthetic_demo.csv`, contains 50 simulated demonstration records. These simulated rows are not genuine field observations. The model-training script uses both files to demonstrate the training pipeline, but deliberately does not calculate accuracy metrics because simulated data is included. Predictions are experimental estimates only, not verified or live traffic forecasts. Run `py -m src.train_traffic_model` from the project root to rebuild the model. OpenStreetMap supplies map/road context, not live traffic speed or volume. Add verified, repeated observations before making performance claims.
 
-### 5. Generate a PDF report
+## Notes
 
-```cmd
-python -m src.generate_report
-```
-
-The report is saved to `reports/traffic_report.pdf`.
-
-### 6. Launch the dashboard
-
-```cmd
-python -m streamlit run app/dashboard.py
-```
-
-Open the local URL shown by Streamlit, usually `http://localhost:8501`.
-
-## Model metrics
-
-- MAE: average absolute prediction error; lower is better.
-- RMSE: penalizes larger errors more strongly; lower is better.
-- R²: proportion of target variation explained by the model; closer to 1 is generally better.
-
-## AdminLTE 4 UI template
-
-A responsive AdminLTE 4 dashboard template has been added at `templates/adminlte_dashboard.html`.
-
-- Includes a modern header, collapsible sidebar and responsive dashboard cards.
-- Sidebar sections: Overview, Traffic Analytics, Peak Observations, Weather Impact, ML Prediction, Reports & Export, and future Air/Water/Waste modules.
-- Uses the official AdminLTE 4, Bootstrap 5, Bootstrap Icons, OverlayScrollbars and Chart.js CDN assets.
-- The HTML template is a **separate UI starter**; its chart values and KPI figures are illustrative placeholders. The existing Streamlit dashboard remains the data-connected application. Do not treat the template's demo figures as actual dataset results.
-
-### Preview the AdminLTE template
-
-From the project root, open `templates/adminlte_dashboard.html` in your web browser (internet access is needed to load the CDN assets). You can also right-click the file in VS Code and choose **Open with Live Server** if that extension is installed.
-
-Official template documentation: https://www.adminlte.io/themes/v4/docs/getting-started.html
-
-## Future development
-
-Add air quality, waste, water and energy only after obtaining appropriate public datasets. Clearly document each dataset's location, dates, units and limitations. Add live data only when a reliable API is available.
+- The original Minnesota traffic dataset is not used by the new Ludhiana dashboard.
+- Map search requires internet access and uses OpenStreetMap Nominatim; please follow its usage policy.
+- The contact page currently prepares an email to a placeholder address. Replace it with the project's real contact address before publishing.
+- Set `COOKIE_HTTPS_ONLY=true` behind HTTPS in production and use a stable, private `SESSION_SECRET`.

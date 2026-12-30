@@ -12,3 +12,6 @@ reports/figures/*
 !reports/figures/.gitkeep
 .streamlit/secrets.toml
 .DS_Store
+.env
+.env.*
+data/urbanpulse_users.sqlite3

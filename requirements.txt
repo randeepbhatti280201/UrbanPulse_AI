@@ -8,5 +8,12 @@ ucimlrepo
 joblib
 plotly
 reportlab
+fastapi
+uvicorn[standard]
+requests
+pydeck
 folium
 streamlit-folium
+pwdlib[argon2]
+python-multipart
+itsdangerous

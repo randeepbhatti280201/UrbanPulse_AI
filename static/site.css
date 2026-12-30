@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{--teal:#12a89d;--teal-dark:#087d75;--ink:#173247;--muted:#647887;--paper:#f5f8f7;--line:#e2ece9;--white:#fff;--navy:#12364a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans','Times New Roman',serif}a{color:inherit;text-decoration:none}.container{width:min(1160px,92%);margin:auto}.topbar{background:#103246;color:#d8e9e8;font-size:13px;padding:9px 0}.topbar .container{display:flex;justify-content:space-between;gap:16px}.navbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1000}.nav-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-size:23px;font-weight:800;letter-spacing:-.8px;color:var(--ink)}.brand span{color:var(--teal)}.navlinks{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.navlinks a{font-size:14px;font-weight:600;color:#526875}.navlinks a:hover,.navlinks a.active{color:var(--teal-dark)}.nav-actions{display:flex;gap:10px;align-items:center}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--teal);background:var(--teal);color:white;padding:12px 18px;border-radius:7px;font-weight:700;font-size:14px;cursor:pointer}.btn:hover{background:var(--teal-dark)}.btn.outline{background:white;color:var(--teal-dark)}.btn.small{padding:9px 13px}.hero{background:linear-gradient(110deg,rgba(12,47,65,.94),rgba(15,104,101,.82)),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1800&q=85') center/cover;color:#fff;padding:90px 0 82px}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}.eyebrow{color:#8ee4d7;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-family:Georgia,serif;font-size:clamp(38px,5vw,62px);line-height:1.08;margin:17px 0}.hero p{font-size:17px;line-height:1.8;color:#d9e9e8;max-width:650px}.hero-card{background:#fff;color:var(--ink);border-radius:14px;padding:25px;box-shadow:0 20px 60px #061d2b44}.hero-card h3{margin:0 0 9px;font:700 23px Georgia,serif}.hero-card p{color:var(--muted);font-size:14px;margin:0 0 16px}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.stat{border:1px solid var(--line);border-radius:9px;padding:15px}.stat strong{display:block;font:700 25px Georgia,serif;color:var(--teal-dark)}.stat span{font-size:12px;color:var(--muted)}.section{padding:70px 0}.section.white{background:#fff}.section-head{text-align:center;max-width:720px;margin:0 auto 35px}.section-head .eyebrow{color:var(--teal-dark)}.section-head h2{font:700 clamp(29px,4vw,42px) Georgia,serif;margin:12px 0;color:var(--ink)}.section-head p{color:var(--muted);line-height:1.75}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:25px;box-shadow:0 8px 26px #183e4b08}.card .icon{width:46px;height:46px;display:grid;place-items:center;border-radius:11px;background:#e4f6f2;color:var(--teal-dark);font-size:22px}.card h3{font:700 21px Georgia,serif;margin:17px 0 8px}.card p{color:var(--muted);line-height:1.7;font-size:14px}.split{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}.photo{min-height:340px;border-radius:14px;background:url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&q=85') center/cover}.map-frame{height:440px;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:#e9f1ef}.map-frame #city-map{height:100%;width:100%}.map-note{font-size:12px;color:var(--muted);margin-top:10px}.page-banner{background:linear-gradient(110deg,#12364a,#147e78);color:white;padding:58px 0}.page-banner h1{font:700 43px Georgia,serif;margin:0 0 10px}.page-banner p{margin:0;color:#d9efeb}.content{padding:56px 0}.team-photo{height:190px;border-radius:9px;background:linear-gradient(140deg,#cde8e2,#edf4f1);display:grid;place-items:center;font-size:48px;color:#287f78}.article-tag{color:var(--teal-dark);font-size:11px;font-weight:800;letter-spacing:1.2px}.form-card{max-width:620px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:13px;padding:30px;box-shadow:0 12px 36px #163d4b0d}.field{margin:15px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;padding:13px;border:1px solid #d6e3df;border-radius:7px;font:inherit;background:#fbfdfc}.field textarea{min-height:120px;resize:vertical}.notice{padding:12px 14px;background:#e9f7f3;border:1px solid #ccebe2;color:#176b60;border-radius:8px;margin-bottom:16px;font-size:14px}.footer{background:#102f42;color:#d5e5e3;padding:42px 0 24px}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.footer p,.footer a{color:#adc5c5;font-size:13px;line-height:1.8}.footer h4{color:#fff;margin:0 0 12px}.copyright{border-top:1px solid #ffffff22;margin-top:28px;padding-top:18px;font-size:12px;color:#9fb9b8}.mobile-menu{display:none}
+@media(max-width:900px){.navlinks{gap:12px}.navlinks a{font-size:12px}.hero-grid,.split{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.topbar .container{display:block}.nav-inner{padding:14px 0;align-items:flex-start;flex-direction:column}.navlinks{gap:10px 16px}.nav-actions{width:100%}.hero{padding:60px 0}.cards,.stat-grid,.footer-grid{grid-template-columns:1fr}.page-banner h1{font-size:34px}.section{padding:48px 0}.map-frame{height:360px}}
+/* UrbanPulse AI Contact Page Layout */
+.content .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.content .split .form-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 30px 24px;
+    min-height: 450px;
+}
+
+.content .split .map-frame {
+    width: 100%;
+    height: 440px;
+}
+
+.content .split .field textarea {
+    min-height: 120px;
+}
+
+@media (max-width: 750px) {
+    .content .split {
+        grid-template-columns: 1fr;
+    }
+
+    .content .split .form-card {
+        width: 100%;
+    }
+}
