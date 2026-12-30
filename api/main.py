@@ -13,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
 from pwdlib import PasswordHash
+from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 env_file = Path(__file__).resolve().parent / ".env"
 
@@ -75,14 +76,14 @@ def send_contact_message(
     email: str = Form(...),
     message: str = Form(...)
 ):
-    sender_email = os.getenv("SMTP_EMAIL")
-    app_password = os.getenv("SMTP_APP_PASSWORD")
-
-    print("SMTP EMAIL LOADED:", bool(sender_email))
-    print("SMTP APP PASSWORD LOADED:", bool(app_password))
+    # Reload the private local .env file for this request so the contact
+    # route uses the same SMTP settings that were verified from CMD.
+    load_dotenv(dotenv_path=env_file, override=True)
+    sender_email = os.getenv("SMTP_EMAIL", "").strip()
+    app_password = os.getenv("SMTP_APP_PASSWORD", "").strip().replace(" ", "")
 
     if not sender_email or not app_password:
-        print("SMTP credentials are missing.")
+        print("CONTACT EMAIL ERROR: SMTP_EMAIL or SMTP_APP_PASSWORD is missing from api/.env")
         return RedirectResponse("/contact?error=1", status_code=303)
 
     try:
@@ -90,21 +91,22 @@ def send_contact_message(
         msg["Subject"] = "New UrbanPulse AI Contact Message"
         msg["From"] = sender_email
         msg["To"] = sender_email
-        msg["Reply-To"] = email
+        msg["Reply-To"] = email.strip()
         msg.set_content(
-            f"Name: {name}\n"
-            f"Email: {email}\n\n"
-            f"Message:\n{message}"
+            f"Name: {name.strip()}\\n"
+            f"Email: {email.strip()}\\n\\n"
+            f"Message:\\n{message.strip()}"
         )
 
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as server:
             server.login(sender_email, app_password)
             server.send_message(msg)
 
+        print("CONTACT EMAIL SENT SUCCESSFULLY")
         return RedirectResponse("/contact?sent=1", status_code=303)
 
     except Exception as e:
-        print("CONTACT EMAIL ERROR:", repr(e))
+        print("CONTACT EMAIL ERROR:", type(e).__name__, str(e))
         return RedirectResponse("/contact?error=1", status_code=303)
 @app.get("/map",response_class=HTMLResponse)
 def map_page(request:Request): return page(request,"map","Ludhiana map","/services")
