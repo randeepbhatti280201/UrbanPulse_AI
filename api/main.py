@@ -93,9 +93,9 @@ def send_contact_message(
         msg["To"] = sender_email
         msg["Reply-To"] = email.strip()
         msg.set_content(
-            f"Name: {name.strip()}\\n"
-            f"Email: {email.strip()}\\n\\n"
-            f"Message:\\n{message.strip()}"
+            f"Name: {name.strip()}\n"
+            f"Email: {email.strip()}\n\n"
+            f"Message:\n{message.strip()}"
         )
 
         with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as server:
